@@ -99,7 +99,6 @@ function calculateParticipation(
   if (tipo === 'fixa') {
     return {
       tipo: 'fixa' as const,
-      bps: null,
       valor_centavos: FIXED_VALUES.participacao_fixa_low_range,
     };
   }
@@ -181,8 +180,8 @@ function createOutOfTableError(
     tabela: `${regional}-2026-09-30`, // Mock
     categoria: null,
     motivo: motivo as any,
-    teto_centavos: teto,
-    cobre_desde: null,
+    teto_centavos: teto || undefined,
+    cobre_desde: undefined,
   };
 }
 

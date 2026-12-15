@@ -62,7 +62,7 @@ export function extrairTabelas(): TablesMap {
         id: tabela.id,
         regional: tabela.regional,
         vigencia_inicio: tabela.vigente_de,
-        vigencia_fim: tabela.vigente_ate,
+        vigencia_fim: tabela.vigente_ate || undefined,
         faixas,
       };
     }

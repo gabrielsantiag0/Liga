@@ -24,11 +24,11 @@ describe('Quotation Calculator - 10 Test Cases', () => {
     const result = await calculateQuote(input);
 
     expect(result.status).toBe('ok');
-    expect(result.regional).toBe('sudeste');
-    expect(result.categoria).toBe('carro');
-    expect(result.participacao.valor_centavos).toBe(544803); // 7% da FIPE
 
     if (result.status === 'ok') {
+      expect(result.regional).toBe('sudeste');
+      expect(result.categoria).toBe('carro');
+      expect(result.participacao.valor_centavos).toBe(544803); // 7% da FIPE
       const principal = result.planos.find((p) => p.plano === 'principal');
       expect(principal?.mensalidade_final_centavos).toBe(32905);
       expect(principal?.adesao_final_centavos).toBe(24999);
@@ -75,7 +75,9 @@ describe('Quotation Calculator - 10 Test Cases', () => {
     const result = await calculateQuote(input);
 
     expect(result.status).toBe('fora_da_tabela');
-    expect(result.motivo).toBe('acima_do_teto');
+    if (result.status === 'fora_da_tabela') {
+      expect(result.motivo).toBe('acima_do_teto');
+    }
   });
 
   // Test Case P09: Vehicle not in list
@@ -94,7 +96,9 @@ describe('Quotation Calculator - 10 Test Cases', () => {
     const result = await calculateQuote(input);
 
     expect(result.status).toBe('fora_da_tabela');
-    expect(result.motivo).toBe('nao_coberto');
+    if (result.status === 'fora_da_tabela') {
+      expect(result.motivo).toBe('nao_coberto');
+    }
   });
 
   // Test Case P10: With coupon discount

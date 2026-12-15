@@ -2,23 +2,17 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase/client';
 
-export default function RootPage() {
+export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    const checkSession = async () => {
-      const { data } = await supabase.auth.getSession();
-      if (data.session) {
-        router.push('/dashboard');
-      } else {
-        router.push('/login');
-      }
-    };
-
-    checkSession();
+    router.push('/login');
   }, [router]);
 
-  return <div>Redirecionando...</div>;
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <p>Redirecionando para login...</p>
+    </div>
+  );
 }
