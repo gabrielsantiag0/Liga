@@ -1,30 +1,27 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import {
+import type {
   CallToolRequest,
   ListToolsRequest,
-  MessageRole,
-  TextContent,
-  ToolResult,
 } from '@modelcontextprotocol/sdk/types.js';
 import {
   toolCalculateQuote,
   toolGetRule,
   toolGetApplicableRules,
   toolValidateInput,
-  tools,
-} from '../tools/index';
+} from '../tools/index.js';
+import { tools } from '../mcp/tools.js';
 
 const server = new Server({
   name: 'liga-quotacao-mcp',
   version: '1.0.0',
 });
 
-server.setRequestHandler(ListToolsRequest, async () => ({
+server.setRequestHandler('tools/list' as any, async () => ({
   tools: tools,
 }));
 
-server.setRequestHandler(CallToolRequest, async (request) => {
+server.setRequestHandler('tools/call' as any, async (request: any) => {
   const { name, arguments: args } = request;
 
   try {
