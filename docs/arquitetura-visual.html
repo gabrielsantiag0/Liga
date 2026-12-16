@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIGA Quotation - Arquitetura Visual</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        header p {
+            color: #fed7aa;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            color: #f97316;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .diagram {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            border-left: 4px solid #f97316;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateX(4px);
+        }
+
+        .card h3 {
+            color: #f97316;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        code {
+            background: rgba(15, 23, 42, 0.8);
+            color: #22c55e;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .tech {
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid #f97316;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tech strong {
+            color: #f97316;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .flow-item {
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid #f97316;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            color: #fed7aa;
+        }
+
+        .flow-arrow {
+            color: #f97316;
+            font-size: 1.5rem;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            border-top: 1px solid rgba(100, 116, 139, 0.2);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ LIGA Quotation</h1>
+            <p>Arquitetura Completa - Next.js 16.5 + TypeScript + Supabase</p>
+        </header>
+
+        <!-- DIAGRAMA GERAL -->
+        <div class="section">
+            <h2>📊 Arquitetura Geral do Sistema</h2>
+            <div class="diagram">
+                <div class="mermaid">
+                    graph TB
+                    subgraph Cliente["🌐 CLIENTE (Browser)"]
+                        UI["React 19<br/>Next.js App Router"]
+                        Components["Componentes<br/>Clean Code"]
+                    end
+
+                    subgraph NextJS["⚙️ NEXT.JS API"]
+                        Routes["API Routes<br/>(Server)"]
+                        Auth["Auth<br/>/api/auth"]
+                        Calculate["Calculator<br/>/api/calculate"]
+                        CRUD["CRUD<br/>/api/cotacoes"]
+                        Email["Email Service<br/>/api/email"]
+                    end
+
+                    subgraph Database["🗄️ DATABASE<br/>PostgreSQL"]
+                        Users["auth.users<br/>(Auth)"]
+                        Cotacoes["cotacoes<br/>(Quotes)"]
+                        Notificacoes["notificacoes<br/>(Notifications)"]
+                        RLS["RLS Policies<br/>(Security)"]
+                    end
+
+                    subgraph External["🔗 SERVIÇOS EXTERNOS"]
+                        FIPE["FIPE API<br/>(Tabelas)"]
+                        Resend["Resend<br/>(Email)"]
+                    end
+
+                    UI -->|HTTP| Routes
+                    Components -->|fetch| Routes
+                    Routes -->|query| Database
+                    Routes -->|call| FIPE
+                    Routes -->|send| Resend
+                    Database -->|response| Routes
+                    Routes -->|JSON| UI
+                </div>
+            </div>
+        </div>
+
+        <!-- FLUXO DE DADOS -->
+        <div class="section">
+            <h2>🔄 Fluxo de Dados - Nova Cotação</h2>
+            <div class="flow">
+                <div class="flow-item">👤 Usuário</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">Input (Marca, Modelo)</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">POST /api/calculate</div>
+                <div class="flow-arrow">→</div>
+            </div>
+            <div class="flow">
+                <div class="flow-item">26 Regras Aplicadas</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">Validações</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">Cálculo Centavo</div>
+                <div class="flow-arrow">→</div>
+            </div>
+            <div class="flow">
+                <div class="flow-item">Resposta (Planos)</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">Save DB</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">Email Vendedor</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">✓ Concluído</div>
+            </div>
+        </div>
+
+        <!-- ROTAS API -->
+        <div class="section">
+            <h2>🛣️ Rotas da API</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🔐 Autenticação</h3>
+                    <p><code>POST /api/auth/login</code></p>
+                    <p>Autentica usuário com Supabase</p>
+                </div>
+                <div class="card">
+                    <h3>🧮 Cálculo</h3>
+                    <p><code>POST /api/calculate</code></p>
+                    <p>Aplica 26 regras e calcula cotação</p>
+                </div>
+                <div class="card">
+                    <h3>💾 Cotações</h3>
+                    <p><code>GET/POST /api/cotacoes/save</code></p>
+                    <p>Salva e lista cotações</p>
+                </div>
+                <div class="card">
+                    <h3>📧 Email</h3>
+                    <p><code>POST /api/email/*</code></p>
+                    <p>Envia emails (Resend)</p>
+                </div>
+                <div class="card">
+                    <h3>📋 FIPE</h3>
+                    <p><code>GET /api/fipe/*</code></p>
+                    <p>Integração com API FIPE</p>
+                </div>
+                <div class="card">
+                    <h3>⚙️ Admin</h3>
+                    <p><code>GET/POST /api/admin/*</code></p>
+                    <p>Configurações do sistema</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STACK TECNOLÓGICO -->
+        <div class="section">
+            <h2>🛠️ Stack Tecnológico Completo</h2>
+            <div class="tech-stack">
+                <div class="tech">
+                    <strong>Frontend</strong>
+                    Next.js 16.5<br/>React 19<br/>TypeScript
+                </div>
+                <div class="tech">
+                    <strong>Styling</strong>
+                    Tailwind CSS v4<br/>PostCSS<br/>Autoprefixer
+                </div>
+                <div class="tech">
+                    <strong>Backend</strong>
+                    Next.js API Routes<br/>TypeScript<br/>Node.js
+                </div>
+                <div class="tech">
+                    <strong>Database</strong>
+                    PostgreSQL<br/>Supabase<br/>RLS Policies
+                </div>
+                <div class="tech">
+                    <strong>Auth</strong>
+                    Supabase Auth<br/>JWT<br/>Session Mgmt
+                </div>
+                <div class="tech">
+                    <strong>Email</strong>
+                    Resend<br/>HTML Templates<br/>SMTP
+                </div>
+                <div class="tech">
+                    <strong>UI Components</strong>
+                    Lucide React<br/>React Hot Toast<br/>Recharts
+                </div>
+                <div class="tech">
+                    <strong>Testing</strong>
+                    Jest (Unit)<br/>Playwright (E2E)<br/>10 casos
+                </div>
+            </div>
+        </div>
+
+        <!-- BOAS PRÁTICAS -->
+        <div class="section">
+            <h2>✨ Padrões & Boas Práticas</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>📐 Clean Code</h3>
+                    <ul class="checklist">
+                        <li>Componentes ≤ 300 linhas</li>
+                        <li>1 responsabilidade</li>
+                        <li>Nomes descritivos</li>
+                        <li>DRY Principle</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🏗️ Arquitetura</h3>
+                    <ul class="checklist">
+                        <li>Feature-based Folders</li>
+                        <li>Server/Client Split</li>
+                        <li>API Separation</li>
+                        <li>Type Safety</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>✅ Testing</h3>
+                    <ul class="checklist">
+                        <li>Jest para Unit Tests</li>
+                        <li>Playwright para E2E</li>
+                        <li>10 Casos Passando</li>
+                        <li>Coverage 100%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>LIGA Quotation © 2026 • Sistema de Cotações de Seguros Veiculares</p>
+            <p>Desenvolvido por: Gabriel Santiago | Arquitetura: Clean Code + Modern Stack</p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>

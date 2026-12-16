@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>LIGA Quotation - API Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui.css">
+    <style>
+      html {
+        box-sizing: border-box;
+        overflow: -moz-scrollbars-vertical;
+        overflow-y: scroll;
+      }
+      *, *:before, *:after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+      }
+      .topbar {
+        background-color: #f97316;
+        padding: 10px 0;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+      }
+      .topbar-title {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        padding-left: 20px;
+      }
+      .swagger-ui {
+        background-color: #ffffff !important;
+      }
+      .swagger-ui .topbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-title">🚗 LIGA Quotation - API Documentation</div>
+    </div>
+    <div id="swagger-ui"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui-bundle.js"></script>
+    <script>
+      const ui = SwaggerUIBundle({
+        url: "/openapi.yaml",
+        dom_id: '#swagger-ui',
+        presets: [
+          SwaggerUIBundle.presets.apis,
+          SwaggerUIBundle.SwaggerUIStandalonePreset
+        ],
+        layout: "BaseLayout",
+        onComplete: function() {
+          console.log('✅ Swagger UI carregado com sucesso!');
+        },
+        onFailure: function(error) {
+          console.error('❌ Erro ao carregar Swagger UI:', error);
+        }
+      });
+      window.ui = ui;
+    </script>
+  </body>
+</html>

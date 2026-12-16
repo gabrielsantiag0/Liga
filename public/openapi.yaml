@@ -1,0 +1,788 @@
+openapi: 3.0.0
+info:
+  title: LIGA Quotation API
+  description: |
+    API de Cotações de Seguros Veiculares
+
+    ## Autenticação
+    Use o token JWT obtido no login em todos os endpoints protegidos.
+
+    ## Resposta Padrão
+    ```json
+    {
+      "success": true,
+      "data": {},
+      "error": null
+    }
+    ```
+  version: 1.0.0
+  contact:
+    name: Gabriel Santiago
+    email: gabrielleandrosantiago9@gmail.com
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:3000/api
+    description: Development
+  - url: https://liga-quotation.vercel.app/api
+    description: Production
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [admin, gerente, vendedor]
+        nome:
+          type: string
+        telefone:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    Cotacao:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        numero:
+          type: integer
+        user_id:
+          type: string
+          format: uuid
+        marca:
+          type: string
+        modelo:
+          type: string
+        ano_modelo:
+          type: integer
+        valor_fipe:
+          type: number
+        entrada:
+          type: object
+          description: Dados de entrada completos
+        resultado:
+          type: object
+          description: Resultado com planos e valores
+        data_calculo:
+          type: string
+          format: date-time
+        valida_ate:
+          type: string
+          format: date
+        arquivada:
+          type: boolean
+        criado_em:
+          type: string
+          format: date-time
+
+    Plano:
+      type: object
+      properties:
+        plano:
+          type: string
+          enum: [essencial, principal, motocicleta]
+        mensalidade:
+          type: number
+          description: Valor mensal em centavos
+        adesao:
+          type: number
+          description: Adesão em centavos
+        participacao:
+          type: number
+          description: Participação em centavos
+        servicos:
+          type: array
+          items:
+            type: string
+
+    Notificacao:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        usuario_id:
+          type: string
+          format: uuid
+        tipo:
+          type: string
+          enum: [cotacao, validade, email]
+        titulo:
+          type: string
+        mensagem:
+          type: string
+        lida:
+          type: boolean
+        criado_em:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+        code:
+          type: string
+
+paths:
+  /auth/login:
+    post:
+      tags:
+        - Autenticação
+      summary: Login de usuário
+      description: Autentica usuário e retorna JWT token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: admin@liga.test
+                password:
+                  type: string
+                  example: admin123
+              required:
+                - email
+                - password
+      responses:
+        '200':
+          description: Login bem-sucedido
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  token:
+                    type: string
+                    description: JWT Token
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Email ou senha incorretos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /calculate:
+    post:
+      tags:
+        - Cálculo
+      summary: Calcula cotação de seguro
+      description: Aplica as 26 regras de negócio e retorna planos disponíveis
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: string
+                  format: date
+                  example: "2026-12-16"
+                uf:
+                  type: string
+                  example: SP
+                tipo:
+                  type: string
+                  enum: [carro, moto, caminhonete]
+                marca:
+                  type: string
+                  example: Hyundai
+                modelo:
+                  type: string
+                  example: Creta Attitude 1.6
+                ano_modelo:
+                  type: integer
+                  example: 2018
+                valor_fipe_centavos:
+                  type: integer
+                  description: Valor FIPE em centavos
+                  example: 7782900
+                plano:
+                  type: string
+                  enum: [essencial, principal, motocicleta]
+              required:
+                - data
+                - uf
+                - tipo
+                - marca
+                - modelo
+                - ano_modelo
+                - valor_fipe_centavos
+      responses:
+        '200':
+          description: Cálculo bem-sucedido
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  resultado:
+                    type: object
+                    properties:
+                      planos:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Plano'
+                      valida_ate:
+                        type: string
+                        format: date
+        '400':
+          description: Dados inválidos ou veículo fora da tabela
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /cotacoes/save:
+    post:
+      tags:
+        - Cotações
+      summary: Salva uma cotação
+      description: Salva cotação no banco de dados e envia notificação
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                marca:
+                  type: string
+                modelo:
+                  type: string
+                ano_modelo:
+                  type: integer
+                valor_fipe:
+                  type: number
+                resultado:
+                  type: object
+              required:
+                - marca
+                - modelo
+                - ano_modelo
+                - valor_fipe
+      responses:
+        '200':
+          description: Cotação salva com sucesso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  cotacao_id:
+                    type: string
+                    format: uuid
+                  numero:
+                    type: integer
+        '401':
+          description: Não autenticado
+        '500':
+          description: Erro ao salvar
+
+  /cotacoes/list:
+    get:
+      tags:
+        - Cotações
+      summary: Lista cotações do usuário
+      description: Retorna lista paginada de cotações do usuário autenticado
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Lista de cotações
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  cotacoes:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Cotacao'
+                  total:
+                    type: integer
+                  pages:
+                    type: integer
+
+  /cotacoes/archive:
+    post:
+      tags:
+        - Cotações
+      summary: Arquiva cotações
+      description: Marca cotações como arquivadas (soft delete)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cotacao_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Cotações arquivadas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  arquivadas:
+                    type: integer
+
+  /cotacoes/vencendo:
+    get:
+      tags:
+        - Cotações
+      summary: Cotações próximas a vencer
+      description: Retorna cotações com vencimento nos próximos 3 dias
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de cotações vencendo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  cotacoes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        numero:
+                          type: integer
+                        valida_ate:
+                          type: string
+                          format: date
+                        dias_restantes:
+                          type: integer
+
+  /email/enviar-ao-vendedor:
+    post:
+      tags:
+        - Email
+      summary: Envia email ao vendedor
+      description: Notifica vendedor sobre nova cotação
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cotacao_id:
+                  type: string
+                  format: uuid
+                cliente_email:
+                  type: string
+                  format: email
+                marca:
+                  type: string
+                modelo:
+                  type: string
+      responses:
+        '200':
+          description: Email enviado com sucesso
+
+  /fipe/marcas:
+    get:
+      tags:
+        - FIPE
+      summary: Lista marcas de veículos
+      description: Retorna lista de marcas disponíveis na tabela FIPE
+      responses:
+        '200':
+          description: Lista de marcas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    code:
+                      type: string
+                    name:
+                      type: string
+
+  /fipe/modelos:
+    get:
+      tags:
+        - FIPE
+      summary: Lista modelos por marca
+      parameters:
+        - name: brandId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de modelos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    code:
+                      type: string
+                    name:
+                      type: string
+
+  /fipe/anos:
+    get:
+      tags:
+        - FIPE
+      summary: Lista anos por modelo
+      parameters:
+        - name: brandId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: modelId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de anos
+
+  /fipe/valor:
+    get:
+      tags:
+        - FIPE
+      summary: Obtém valor FIPE
+      parameters:
+        - name: brandId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: modelId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: year
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Valor FIPE
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valor:
+                    type: number
+                  marca:
+                    type: string
+                  modelo:
+                    type: string
+                  ano:
+                    type: integer
+
+  /notificacoes:
+    get:
+      tags:
+        - Notificações
+      summary: Lista notificações do usuário
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de notificações
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  notificacoes:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notificacao'
+
+    put:
+      tags:
+        - Notificações
+      summary: Marca notificação como lida
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notificacao_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Notificação atualizada
+
+    delete:
+      tags:
+        - Notificações
+      summary: Deleta notificação
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notificacao_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Notificação deletada
+
+  /admin/usuarios:
+    get:
+      tags:
+        - Admin
+      summary: Lista usuários do sistema
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de usuários
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '403':
+          description: Acesso negado (requer admin)
+
+    post:
+      tags:
+        - Admin
+      summary: Cria novo usuário
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 6
+                role:
+                  type: string
+                  enum: [admin, gerente, vendedor]
+                nome:
+                  type: string
+      responses:
+        '201':
+          description: Usuário criado
+        '403':
+          description: Acesso negado
+
+  /admin/tabelas:
+    get:
+      tags:
+        - Admin
+      summary: Lista tabelas de preço
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de tabelas
+
+    post:
+      tags:
+        - Admin
+      summary: Cria nova tabela de preço
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                regional:
+                  type: string
+                vigencia:
+                  type: string
+                  format: date
+      responses:
+        '201':
+          description: Tabela criada
+
+  /admin/planos:
+    get:
+      tags:
+        - Admin
+      summary: Lista planos
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de planos
+
+    post:
+      tags:
+        - Admin
+      summary: Cria novo plano
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                servicos:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Plano criado
+
+  /proposta/{uuid}:
+    get:
+      tags:
+        - Proposta
+      summary: Obtém proposta pública
+      description: Retorna proposta sem autenticação (link público)
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Proposta
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  numero:
+                    type: integer
+                  cliente:
+                    type: string
+                  veiculo:
+                    type: string
+                  planos:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Plano'
+                  valida_ate:
+                    type: string
+                    format: date
+        '404':
+          description: Proposta não encontrada
+
+tags:
+  - name: Autenticação
+    description: Endpoints de login e sessão
+  - name: Cálculo
+    description: Motor de cotações com 26 regras
+  - name: Cotações
+    description: CRUD de cotações
+  - name: Email
+    description: Envio de emails
+  - name: FIPE
+    description: Integração com API FIPE
+  - name: Notificações
+    description: Sistema de notificações
+  - name: Admin
+    description: Painel administrativo (requer admin)
+  - name: Proposta
+    description: Propostas públicas

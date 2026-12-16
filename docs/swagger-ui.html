@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>LIGA Quotation - API Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui.css">
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/favicon-16x16.png" sizes="16x16" />
+    <style>
+      html {
+        box-sizing: border-box;
+        overflow: -moz-scrollbars-vertical;
+        overflow-y: scroll;
+      }
+      *, *:before, *:after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      }
+      .topbar {
+        background-color: #f97316;
+        padding: 10px 0;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+      }
+      .topbar-title {
+        color: white;
+        margin: 0;
+        padding: 10px 20px;
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .topbar-subtitle {
+        color: #fed7aa;
+        margin: 0;
+        padding: 0 20px 10px 20px;
+        font-size: 14px;
+      }
+      .swagger-ui {
+        max-width: 1460px;
+        margin: 0 auto;
+      }
+      .swagger-ui .info .title {
+        color: #f97316;
+      }
+      .swagger-ui .btn {
+        background: #f97316;
+      }
+      .swagger-ui .btn:hover {
+        background: #fb923c;
+      }
+      .swagger-ui .topbar {
+        display: none;
+      }
+      .swagger-ui .scheme-container {
+        background: rgba(30, 41, 59, 0.8);
+      }
+      .swagger-ui .info-container {
+        background: rgba(30, 41, 59, 0.8);
+      }
+      .swagger-ui .model-container {
+        background: rgba(30, 41, 59, 0.8);
+      }
+      .swagger-ui .opblock {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(100, 116, 139, 0.3);
+      }
+      .swagger-ui .opblock.opblock-get {
+        border-color: #3b82f6;
+      }
+      .swagger-ui .opblock.opblock-post {
+        border-color: #22c55e;
+      }
+      .swagger-ui .opblock.opblock-put {
+        border-color: #f59e0b;
+      }
+      .swagger-ui .opblock.opblock-delete {
+        border-color: #ef4444;
+      }
+      .swagger-ui .opblock-tag {
+        color: #f97316;
+        font-weight: bold;
+      }
+      .swagger-ui .parameter__name {
+        color: #fed7aa;
+      }
+      .swagger-ui textarea {
+        background: rgba(15, 23, 42, 0.8);
+        color: #e2e8f0;
+        border: 1px solid #f97316;
+      }
+      .swagger-ui .response-col_description {
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-title">🏗️ LIGA Quotation</div>
+      <div class="topbar-subtitle">API de Cotações de Seguros Veiculares - Documentação Completa</div>
+    </div>
+    <div id="swagger-ui"></div>
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui-bundle.js" charset="UTF-8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui-standalone-preset.js" charset="UTF-8"></script>
+    <script>
+      window.onload = function() {
+        // Fetch OpenAPI spec from the YAML file
+        fetch('./openapi.yaml')
+          .then(response => response.text())
+          .then(yaml => {
+            // Parse YAML (simple parser for basic YAML)
+            const spec = jsyaml.load(yaml);
+
+            const ui = SwaggerUIBundle({
+              spec: spec,
+              dom_id: '#swagger-ui',
+              deepLinking: true,
+              presets: [
+                SwaggerUIBundle.presets.apis,
+                SwaggerUIStandalonePreset
+              ],
+              plugins: [
+                SwaggerUIBundle.plugins.DownloadUrl
+              ],
+              layout: "StandaloneLayout",
+              defaultModelsExpandDepth: 1,
+              defaultModelExpandDepth: 2,
+              tryItOutEnabled: true
+            });
+            window.ui = ui;
+          })
+          .catch(error => {
+            // Fallback: If YAML loading fails, show inline spec
+            const ui = SwaggerUIBundle({
+              url: "data:application/json,%7B%22openapi%22:%223.0.0%22%7D",
+              dom_id: '#swagger-ui',
+              deepLinking: true,
+              presets: [
+                SwaggerUIBundle.presets.apis,
+                SwaggerUIStandalonePreset
+              ],
+              plugins: [
+                SwaggerUIBundle.plugins.DownloadUrl
+              ],
+              layout: "StandaloneLayout"
+            });
+            window.ui = ui;
+          });
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@3/dist/js-yaml.min.js"></script>
+  </body>
+</html>
