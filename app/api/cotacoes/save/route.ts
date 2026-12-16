@@ -1,0 +1,72 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+
+interface SaveCotacaoRequest {
+  marca: string;
+  modelo: string;
+  ano_modelo: number;
+  uf: string;
+  valor_fipe_centavos: number;
+  resultado: any;
+  valida_ate: string;
+  user_id: string;
+  plano_selecionado?: string; // Plano escolhido pelo vendedor
+}
+
+export async function POST(request: Request) {
+  try {
+    const body: SaveCotacaoRequest = await request.json();
+
+    console.log('[API/COTACOES] Salvando cotação:', {
+      marca: body.marca,
+      modelo: body.modelo,
+      usuario: body.user_id
+    });
+
+    const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+      auth: { persistSession: false },
+    });
+
+    // Salvar na tabela cotacoes
+    const { data, error } = await supabase
+      .from('cotacoes')
+      .insert([
+        {
+          user_id: body.user_id,
+          entrada: {
+            marca: body.marca,
+            modelo: body.modelo,
+            ano_modelo: body.ano_modelo,
+            uf: body.uf,
+            valor_fipe_centavos: body.valor_fipe_centavos,
+            plano_selecionado: body.plano_selecionado,
+          },
+          resultado: {
+            ...body.resultado,
+            plano_selecionado: body.plano_selecionado,
+          },
+          valida_ate: body.valida_ate || body.resultado?.valida_ate || new Date().toISOString(),
+          data_calculo: new Date().toISOString(),
+        },
+      ])
+      .select('id, numero, data_calculo, valida_ate');
+
+    if (error) {
+      console.error('[API/COTACOES] ❌ Erro ao salvar:', error);
+      return Response.json({ error: error.message }, { status: 500 });
+    }
+
+    console.log('[API/COTACOES] ✅ Cotação salva! ID:', data?.[0]?.id);
+
+    return Response.json({
+      success: true,
+      cotacao: data?.[0],
+      message: 'Cotação salva com sucesso!',
+    });
+  } catch (err: any) {
+    console.error('[API/COTACOES] ❌ Erro:', err.message);
+    return Response.json({ error: err.message }, { status: 500 });
+  }
+}

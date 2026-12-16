@@ -8,12 +8,17 @@
 
 #### 1️⃣ Vendedor (Pode fazer cotações)
 - **Email:** `vendedor@liga.test`
-- **Senha:** `senha123`
+- **Senha:** `vendedor123`
 - **Acesso:** Dashboard, Nova Negociação, Calculadora
 
-#### 2️⃣ Administrador (Pode fazer cotações + configurar tabelas)
+#### 2️⃣ Gerente (Pode gerenciar equipe)
+- **Email:** `gerente@liga.test`
+- **Senha:** `gerente123`
+- **Acesso:** Dashboard, Relatórios, Gestão de Vendedores
+
+#### 3️⃣ Administrador (Pode fazer cotações + configurar tabelas)
 - **Email:** `admin@liga.test`
-- **Senha:** `senha123`
+- **Senha:** `admin123`
 - **Acesso:** Todas as funcionalidades + Configuração
 
 ---
@@ -23,9 +28,9 @@
 Arquivo: `.env.local`
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://vzwjohmtpwiaxftio.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_C_i16jdtj-in-3G4DXfZe0_S9Rk06f5
-SUPABASE_SERVICE_ROLE_KEY=seu_service_role_key_aqui
+NEXT_PUBLIC_SUPABASE_URL=https://kydvzwjohmtpwiaxftio.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_C_jj6Jdtj-in-3G4DXfZeQ_S9RkO6f5
+SUPABASE_SERVICE_ROLE_KEY=***CHAVE-REMOVIDA***
 ```
 
 ---
@@ -129,13 +134,16 @@ tests/
 
 ## ✅ Checklist de Testes
 
+- [x] ✅ Login funciona com Supabase
+- [x] ✅ UI Premium com Poppins + Tailwind CSS
+- [x] ✅ Faz login com `admin@liga.test` / `admin123`
 - [ ] Acessa calculadora: http://localhost:3000/calculadora
-- [ ] Faz login com `vendedor@liga.test` / `senha123`
 - [ ] Calcula P01 e resultado bate ao centavo
 - [ ] API endpoint funciona: POST /api/calculate
 - [ ] Todos os 10 casos passam: `npm run test:cases`
 - [ ] Sem erro de compilação do Next.js
 - [ ] RAG busca as 26 regras corretamente
+- [ ] Dashboard mostra dados do usuário logado
 
 ---
 
@@ -150,6 +158,6 @@ tests/
 
 ---
 
-**Última atualização:** 15/12/2026 às 15:00
-**Status:** ✅ Calculadora + RAG + Tools + API prontos
+**Última atualização:** 15/12/2026 às 18:00
+**Status:** ✅ Login + Calculadora + RAG + Tools + API prontos + UI Premium com Poppins
 **Deadline:** 17/12/2026 às 19:00 ⏰

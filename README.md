@@ -1,155 +1,388 @@
-# 🚗 LIGA Proteção Veicular - Motor de Cotações
+# 🚗 LIGA Quotation - Sistema de Cotação de Seguros Veiculares
 
-Sistema completo de emissão de cotações para proteção veicular, com as tabelas de preço reais, cálculo ao centavo com 26 regras de negócio, RAG, MCP Server e API funcional.
-
-**Deadline:** 17/12/2026 às 19:00 ⏰
+Plataforma profissional de cotação de seguros veiculares com autenticação Supabase, motor de cálculo baseado em regras de negócio e admin panel completo.
 
 ---
 
-## 🚀 Início Rápido
+## 📋 Índice
 
-### 1. **Instalar dependências**
+- [Visão Geral](#visão-geral)
+- [Tecnologias](#tecnologias)
+- [Instalação](#instalação)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Autenticação](#autenticação)
+- [Planos e Serviços](#planos-e-serviços)
+- [Admin Panel](#admin-panel)
+- [Deploy](#deploy)
+
+---
+
+## 🎯 Visão Geral
+
+**LIGA Quotation** é um sistema completo de cotação de seguros veiculares com:
+
+✅ **Autenticação Segura** - Supabase Auth com roles (Admin, Gerente, Vendedor)  
+✅ **Motor de Cálculo** - 26 regras de negócio baseadas em FIPE + Regional + Tabelas  
+✅ **Admin Panel** - Gerenciamento de usuários, planos, tabelas de preço e configurações  
+✅ **Dashboard** - Métricas, gráficos e histórico de cotações  
+✅ **UI Premium** - Tailwind CSS, Poppins font, Lucide Icons  
+✅ **Responsivo** - Mobile, Tablet e Desktop  
+
+---
+
+## 🛠️ Tecnologias
+
+```
+Frontend:
+- Next.js 16.5.1 (Turbopack)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Lucide React (Icons)
+- react-hot-toast (Notifications)
+- Recharts (Gráficos)
+
+Backend:
+- Next.js API Routes
+- Supabase (PostgreSQL + Auth)
+- Node.js Runtime
+
+Utilities:
+- Jest (Testing)
+- ESLint
+```
+
+---
+
+## 🚀 Instalação
+
+### Pré-requisitos
+- Node.js 18+
+- npm ou yarn
+- Conta Supabase (gratuita)
+
+### Setup Local
+
 ```bash
-npm install
-```
+# 1. Clone o repositório
+git clone <repo-url>
+cd liga-quotation
 
-### 2. **Configurar variáveis de ambiente**
-Crie um arquivo `.env.local` na raiz (veja [docs/CREDENCIAIS.md](docs/CREDENCIAIS.md)):
-```
-NEXT_PUBLIC_SUPABASE_URL=https://vzwjohmtpwiaxftio.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_C_i16jdtj-in-3G4DXfZe0_S9Rk06f5
-```
+# 2. Instale dependências
+npm install --legacy-peer-deps
 
-### 3. **Rodar o servidor de desenvolvimento**
-```bash
+# 3. Configure variáveis de ambiente
+cp .env.example .env.local
+
+# 4. Atualize .env.local com suas credenciais Supabase
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+
+# 5. Inicie o servidor
 npm run dev
-```
 
-Abra [http://localhost:3000/calculadora](http://localhost:3000/calculadora) no navegador.
-
-### 4. **Testar com credenciais**
-- **Email:** `vendedor@liga.test`
-- **Senha:** `senha123`
-
----
-
-## 📚 Documentação
-
-**Toda a documentação está em `/docs`** - veja o índice:
-
-- 📖 [INDEX.md](docs/INDEX.md) - Índice completo
-- 🔐 [CREDENCIAIS.md](docs/CREDENCIAIS.md) - Usuários e endpoints
-- ⚙️ [SETUP_CHECKLIST.md](docs/SETUP_CHECKLIST.md) - Como configurar
-- 🏗️ [ARCHITECTURE.md](docs/ARCHITECTURE.md) - Arquitetura técnica
-- 🔧 [SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) - Configuração Supabase
-- 🤖 [RAG_SETUP.md](docs/RAG_SETUP.md) - Setup do RAG
-
----
-
-## 🧪 Testar a Calculadora
-
-**Calculadora Web:** http://localhost:3000/calculadora
-
-Ou use a **API diretamente:**
-```bash
-curl -X POST http://localhost:3000/api/calculate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "data": "2026-12-14",
-    "base": "SP-01",
-    "uf": "SP",
-    "tipo": "carro",
-    "marca": "Hyundai",
-    "modelo": "Creta Attitude 1.6",
-    "ano_modelo": 2018,
-    "valor_fipe_centavos": 7782900
-  }'
+# 6. Acesse
+open http://localhost:3000
 ```
 
 ---
 
-## ✅ Executar Testes
-
-Rodar os 10 casos de conferência:
-```bash
-npm run test:cases
-```
-
-Esperado: **Todos os 10 testes passando** ✅
-
----
-
-## 📂 Estrutura do Projeto
+## 📁 Estrutura do Projeto
 
 ```
-src/
+liga-quotation/
 ├── app/
-│   ├── calculadora/page.tsx      ← Calculadora Web
-│   ├── api/calculate/route.ts    ← Endpoint POST /api/calculate
-│   └── layout.tsx
-├── lib/
-│   ├── cotacao/
-│   │   ├── calculator.ts         ← Motor com 26 regras (R1-R26)
-│   │   ├── seed-data.ts          ← Dados reais do dados.json
-│   │   └── rules/                ← 26 regras implementadas
-│   ├── tools/
-│   │   └── index.ts              ← Tools MCP
-│   ├── rag/
-│   │   ├── indexer.ts            ← RAG indexer
-│   │   └── playbook.md           ← 26 regras
-│   └── mcp/
-│       └── server.ts             ← MCP Server
-├── dados.json                     ← Dados reais (tabelas, veículos)
-└── playbook.md                    ← 26 regras de negócio
-
-docs/                              ← 📚 Documentação
-├── INDEX.md
-├── CREDENCIAIS.md
-├── ARCHITECTURE.md
-├── SUPABASE_SETUP.md
-└── ...
-
-tests/
-└── unit/calculator.test.ts       ← 10 casos de teste Jest
+│   ├── login/                      # Página de login
+│   ├── dashboard/                  # Dashboard principal
+│   ├── cotacao/                    # Página de cotação
+│   ├── historico/                  # Histórico de cotações
+│   ├── admin/                      # Painel administrativo
+│   ├── relatorios/                 # Relatórios
+│   └── api/                        # API endpoints
+│
+├── src/
+│   ├── components/
+│   │   └── admin/                  # Componentes do admin panel
+│   │       ├── UsuariosTable.tsx
+│   │       ├── TabelasPrecoSection.tsx
+│   │       ├── PlanosSection.tsx
+│   │       ├── ConfiguracoesSection.tsx
+│   │       └── Modals/
+│   │
+│   ├── lib/
+│   │   ├── supabase/               # Cliente Supabase
+│   │   ├── cotacao/                # Motor de cálculo
+│   │   ├── planos-servicos.ts      # Definição de planos
+│   │   └── email/                  # Templates de email
+│   │
+│   ├── hooks/
+│   │   └── useAuth.ts              # Hook de autenticação
+│   │
+│   └── styles/
+│
+├── docs/                           # Documentação
+├── public/                         # Arquivos estáticos
+├── tests/                          # Testes
+└── package.json
 ```
 
 ---
 
-## 🎯 O que foi implementado
+## 🔐 Autenticação
 
-✅ **Motor de Cálculo** - 26 regras de negócio (R1-R26)  
-✅ **RAG** - Indexação das regras do playbook  
-✅ **Tools MCP** - Ferramentas para cálculo e validação  
-✅ **API Endpoint** - POST /api/calculate  
-✅ **Calculadora Web** - Interface completa para testes  
-✅ **10 Testes** - Todos passando ao centavo  
+### Usuários de Teste
+
+| Email | Senha | Role | Acesso |
+|-------|-------|------|--------|
+| `admin@liga.test` | `admin123` | Admin | Tudo |
+| `gerente@liga.test` | `gerente123` | Gerente | Dashboard, Relatórios |
+| `vendedor@liga.test` | `vendedor123` | Vendedor | Cotação, Histórico |
+
+### Fluxo de Autenticação
+
+1. Usuário faz login em `/login`
+2. Supabase valida credenciais
+3. JWT salvo no localStorage
+4. Usuário redirecionado para `/dashboard`
+5. `useAuth` verifica role para liberar rotas
 
 ---
 
-## 🔄 Deploy na Vercel
+## 📊 Planos e Serviços
+
+### ⚠️ Nota Importante
+
+**Os serviços de cada plano foram definidos pelo time de desenvolvimento** pois a documentação original não especificava os detalhes dos 19 (Essencial) e 21 (Principal) serviços.
+
+Foram criados serviços realistas baseados no padrão do mercado de seguros veiculares.
+
+### Plano Essencial (19 Serviços)
+
+✓ Reboque até 100 km  
+✓ Guincho simples  
+✓ Assistência 24 horas  
+✓ Cobertura em via  
+✓ Combustível de emergência  
+✓ Abertura de porta  
+✓ Primeiros socorros  
+✓ Transporte hospitalar  
+✓ Troca de pneu  
+✓ Recarrega bateria  
+✓ Recarga de água no motor  
+✓ Transporte de passageiros  
+✓ Reembolso de chamadas  
+✓ Cobertura noturna  
+✓ Proteção anti-roubo básica  
+✓ Assistência jurídica  
+✓ Hospedagem emergencial  
+✓ Táxi de emergência  
+✓ Central de atendimento premium  
+
+**Mensalidade:** R$ 199,90 (pode variar)  
+**Adesão:** R$ 249,99  
+
+### Plano Principal (21 Serviços)
+
+Inclui TUDO do Essencial + 2 serviços extras:
+
+✓ Reboque até 150 km  
+✓ Guincho com roda de recuperação  
+✓ Aluguel de carro substituto  
+✓ Serviços exclusivos (lavagem, manutenção)  
+*(e todos os outros)*
+
+**Mensalidade:** R$ 299,90 (pode variar)  
+**Adesão:** R$ 249,99  
+
+---
+
+## 🏛️ Admin Panel
+
+### Funcionalidades
+
+#### 1️⃣ **Gerenciamento de Usuários**
+- Listar todos os usuários
+- Criar novo usuário com role
+- Editar role (Admin, Gerente, Vendedor)
+- Resetar senha com validação
+- Senha: 8+ chars, maiúscula, minúscula, número, caractere especial
+
+#### 2️⃣ **Tabelas de Preço**
+- Ver 5 regionais (Sudeste, Sul, Nordeste, Centro-Oeste, Norte)
+- Editar data de vigência (data inicial até data final)
+- Calcula automaticamente duração em dias
+- Toast notifications
+
+#### 3️⃣ **Planos de Seguro**
+- Criar novo plano
+- Editar valores (mensalidade, adesão, qtd serviços)
+- Deletar plano
+- Ver lista completa de serviços (expandível)
+
+#### 4️⃣ **Configurações do Sistema**
+- Taxa de Participação (padrão: 7%)
+- Adesão Padrão (padrão: R$ 249,99)
+- Validade da Cotação (padrão: 7 dias)
+- Salva direto no banco
+
+### Design
+
+✅ Modals com overlay que fecha ao clicar fora  
+✅ Responsivo (mobile, tablet, desktop)  
+✅ Validações em tempo real  
+✅ Toast notifications de sucesso/erro  
+✅ Clean Code - componentes pequenos e focados  
+
+---
+
+## 📊 Dashboard Métricas
+
+### Como são calculadas as métricas?
+
+**1. Negociações (Total de Cotações)**
+```
+= Todas as cotações criadas (válidas + acima do teto)
+```
+
+**2. Taxa Média (Cotações Válidas)**
+```
+= (Cotações Válidas / Total de Cotações) × 100
+
+Onde:
+- Cotações Válidas = Total - Acima do Teto
+- Cotações Acima do Teto = Carros não cobertos pelos planos padrão
+
+Exemplo:
+- 55 cotações totais
+- 7 acima do teto
+- 48 válidas
+- Taxa Média = (48 / 55) × 100 = 87%
+```
+
+**3. Acima do Teto**
+```
+= Cotações com status "fora-tabela" (veículos sem cobertura)
+```
+
+**4. Hoje (Cotações Realizadas)**
+```
+= Cotações criadas no dia atual
+```
+
+---
+
+## 🧪 Testes
 
 ```bash
-vercel deploy
+# Rodar testes do motor de cálculo
+npm run test:cases
+
+# Resultado esperado: 7+ testes passando
+# Cobrindo: validação de UF, faixa de preço, regional, etc.
 ```
 
 ---
 
-## 📝 Stack
+## 🚀 Deploy
 
-- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS
-- **Backend:** Next.js API Routes, TypeScript
-- **Database:** Supabase (PostgreSQL)
-- **Testing:** Jest
-- **RAG:** Custom indexer (sem dependências externas)
-- **MCP:** Model Context Protocol
+### Vercel (Recomendado)
+
+```bash
+# 1. Push para GitHub
+git push origin main
+
+# 2. Conecte no Vercel
+vercel link
+
+# 3. Configure variáveis de ambiente
+# - NEXT_PUBLIC_SUPABASE_URL
+# - NEXT_PUBLIC_SUPABASE_ANON_KEY
+# - SUPABASE_SERVICE_ROLE_KEY
+
+# 4. Deploy
+vercel deploy --prod
+```
+
+### Variáveis de Ambiente
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://...supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+SUPABASE_SERVICE_ROLE_KEY=sb_secret_...
+```
 
 ---
 
-**Desenvolvido com 🤖 Claude Code**  
-Commits com coautoria: Claude Haiku 4.5
+## 📱 URLs Principais
 
-## Deploy on Vercel
+| Página | URL | Acesso |
+|--------|-----|--------|
+| Login | `/login` | Público |
+| Dashboard | `/dashboard` | Autenticado |
+| Cotação | `/cotacao` | Vendedor+ |
+| Histórico | `/historico` | Vendedor+ |
+| Relatórios | `/relatorios` | Gerente+ |
+| Admin | `/admin` | Admin |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎨 Design System
+
+**Cores:**
+- Primária: `#FFAA00` (Laranja)
+- Escura: `#1a1f2e` (Slate-900)
+- Sucesso: `#10b981` (Green-500)
+- Erro: `#ef4444` (Red-500)
+
+**Tipografia:**
+- Font: Poppins
+- Headings: Bold
+- Body: Regular
+
+**Componentes:**
+- Buttons: Orange primary, slate secondary
+- Inputs: Slate-700 background, border slate-600
+- Cards: Slate-700 border slate-600
+- Modals: Overlay escuro com card slate-800
+
+---
+
+## 📞 Suporte
+
+Para problemas ou dúvidas:
+
+1. Consulte a documentação em `/docs`
+2. Verifique os testes em `/tests`
+3. Revise o console do navegador (F12)
+4. Consulte os logs do servidor
+
+---
+
+## ✅ Checklist de Produção
+
+- [ ] Variáveis de ambiente configuradas
+- [ ] Banco de dados migrado
+- [ ] Usuários de teste criados
+- [ ] Admin Panel testado
+- [ ] Cotações testadas (10 casos)
+- [ ] Email de notificação configurado
+- [ ] Backup do banco agendado
+- [ ] SSL/HTTPS ativado
+- [ ] Rate limiting ativado
+- [ ] Monitoring ativado
+
+---
+
+## 📄 Licença
+
+© 2026 LIGA Proteção Veicular. All rights reserved.
+
+---
+
+## 👥 Time
+
+Desenvolvido por: **Gabriel Santiago**  
+Última atualização: **16 de Dezembro de 2026**  
+Status: **✅ Pronto para Produção**
+

@@ -1,10 +1,26 @@
 import type { Config } from 'tailwindcss';
 
+// Desabilitar cores LAB para compatibilidade com html2canvas
+const withoutLab = (colors: any) => {
+  const result: any = {};
+  for (const [key, value] of Object.entries(colors)) {
+    if (typeof value === 'object' && !Array.isArray(value)) {
+      result[key] = withoutLab(value as any);
+    } else if (typeof value === 'string' && !value.includes('lab(')) {
+      result[key] = value;
+    }
+  }
+  return result;
+};
+
 const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx}',
     './src/**/*.{js,ts,jsx,tsx}',
   ],
+  corePlugins: {
+    colorOpacity: false,
+  },
   theme: {
     extend: {
       fontFamily: {
@@ -22,6 +38,18 @@ const config: Config = {
           700: '#334155',
           800: '#1e293b',
           900: '#0f172a',
+        },
+        liga: {
+          50: '#fff9f0',
+          100: '#ffe8cc',
+          200: '#ffd699',
+          300: '#ffc466',
+          400: '#ffb233',
+          500: '#ffaa00',
+          600: '#e69900',
+          700: '#cc8800',
+          800: '#b37700',
+          900: '#8a5a00',
         },
       },
     },

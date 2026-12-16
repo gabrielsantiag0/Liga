@@ -35,13 +35,27 @@ export function matchVehicle(
     };
   }
 
-  // Try family match (beginning of name, case-insensitive)
-  const familyMatch = veiculos.find(v => v.modelo.toUpperCase().startsWith(modeloNorm));
-  if (familyMatch) {
+  // Try full model match (beginning of name, case-insensitive)
+  const fullMatch = veiculos.find(v => v.modelo.toUpperCase().startsWith(modeloNorm));
+  if (fullMatch) {
     return {
       found: true,
-      categoria: familyMatch.categoria,
-      modelo_full: familyMatch.modelo,
+      categoria: fullMatch.categoria,
+      modelo_full: fullMatch.modelo,
+    };
+  }
+
+  // Try generic match - buscar pela primeira palavra (ex: "Fastback" em "Fastback 1.0 200...")
+  const primeiroNome = modeloNorm.split(' ')[0];
+  const genericMatch = veiculos.find(v =>
+    v.modelo.toUpperCase().startsWith(primeiroNome)
+  );
+  if (genericMatch) {
+    console.log(`[R3] Generic match: "${modeloNorm}" → "${genericMatch.modelo}"`);
+    return {
+      found: true,
+      categoria: genericMatch.categoria,
+      modelo_full: genericMatch.modelo,
     };
   }
 

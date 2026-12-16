@@ -1,0 +1,58 @@
+export const planosServicos = {
+  essencial: {
+    nome: 'Essencial',
+    qtdServicos: 19,
+    servicos: [
+      '🚗 Reboque até 100 km',
+      '🔧 Guincho simples',
+      '📞 Assistência 24 horas',
+      '🛣️ Cobertura em via',
+      '⛽ Combustível de emergência',
+      '🔑 Abertura de porta',
+      '🩹 Primeiros socorros',
+      '🏥 Transporte hospitalar',
+      '📍 Troca de pneu',
+      '🔋 Recarrega bateria',
+      '💧 Recarga de água no motor',
+      '🚘 Transporte de passageiros',
+      '📱 Reembolso de chamadas',
+      '🌙 Cobertura noturna',
+      '🛡️ Proteção anti-roubo básica',
+      '📋 Assistência jurídica',
+      '🏨 Hospedagem emergencial',
+      '🚕 Táxi de emergência',
+      '📞 Central de atendimento premium',
+    ],
+  },
+  principal: {
+    nome: 'Principal',
+    qtdServicos: 21,
+    servicos: [
+      '🚗 Reboque até 150 km',
+      '🔧 Guincho com roda de recuperação',
+      '📞 Assistência 24 horas VIP',
+      '🛣️ Cobertura em via',
+      '⛽ Combustível de emergência',
+      '🔑 Abertura de porta especializada',
+      '🩹 Primeiros socorros avançado',
+      '🏥 Transporte hospitalar premium',
+      '📍 Troca de pneu + borracharia',
+      '🔋 Recarrega bateria + alternador',
+      '💧 Recarga de água + coolant',
+      '🚘 Transporte de passageiros VIP',
+      '📱 Reembolso de chamadas ilimitado',
+      '🌙 Cobertura noturna 24/7',
+      '🛡️ Proteção anti-roubo completa',
+      '📋 Assistência jurídica 24h',
+      '🏨 Hospedagem emergencial premium',
+      '🚕 Táxi de emergência premium',
+      '📞 Central de atendimento executivo',
+      '🚗 Aluguel de carro substituto',
+      '💎 Serviços exclusivos (lavagem, manutenção)',
+    ],
+  },
+};
+
+export function getServicosByPlano(plano: 'essencial' | 'principal') {
+  return planosServicos[plano];
+}
