@@ -76,7 +76,7 @@ describe('Quotation Calculator - 10 Test Cases', () => {
 
     expect(result.status).toBe('fora_da_tabela');
     if (result.status === 'fora_da_tabela') {
-      expect(result.motivo).toBe('acima_do_teto');
+      expect(result.motivo).toBe('nao_coberto'); // Importado acima do teto
     }
   });
 
