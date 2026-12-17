@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/client';
+import { fetchWithAuth } from '@/lib/api/client';
 import { useRouter } from 'next/navigation';
 import { useRequireAuth } from '@/hooks/useAuth';
 import { Settings, Users, DollarSign, FileText, Plus } from 'lucide-react';
@@ -40,6 +41,7 @@ export default function AdminPage() {
 
   // Estados para modais
   const [editingRole, setEditingRole] = useState('');
+  const [editingNome, setEditingNome] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -56,7 +58,7 @@ export default function AdminPage() {
 
   const fetchUsuarios = async () => {
     try {
-      const res = await fetch('/api/admin/usuarios-list');
+      const res = await fetchWithAuth('/api/admin/usuarios-list');
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error);
       setUsuarios(data.usuarios);
@@ -78,8 +80,8 @@ export default function AdminPage() {
   };
 
   const handleEditRole = async () => {
-    if (!editingUser || !editingRole) {
-      toast.error('Preencha o campo');
+    if (!editingUser || !editingRole || !editingNome) {
+      toast.error('Preencha todos os campos');
       return;
     }
     if (editingUser.email === authUser?.email) {
@@ -87,10 +89,9 @@ export default function AdminPage() {
       return;
     }
     try {
-      const res = await fetch('/api/admin/usuarios', {
+      const res = await fetchWithAuth('/api/admin/usuarios', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'update-role', userId: editingUser.id, role: editingRole }),
+        body: JSON.stringify({ action: 'update-role', userId: editingUser.id, role: editingRole, nome: editingNome }),
       });
       if (!res.ok) throw new Error('Erro ao atualizar');
       toast.success('Role atualizado!');
@@ -117,9 +118,8 @@ export default function AdminPage() {
       return;
     }
     try {
-      const res = await fetch('/api/admin/usuarios', {
+      const res = await fetchWithAuth('/api/admin/usuarios', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'reset-password', userId: editingUser.id, password: newPassword }),
       });
       if (!res.ok) throw new Error('Erro ao resetar');
@@ -134,8 +134,8 @@ export default function AdminPage() {
     }
   };
 
-  const handleCreateUser = async (email: string, role: string, password: string) => {
-    if (!email || !password) {
+  const handleCreateUser = async (nome: string, email: string, role: string, password: string) => {
+    if (!nome || !email || !password) {
       toast.error('Preencha todos os campos');
       return;
     }
@@ -145,10 +145,9 @@ export default function AdminPage() {
       return;
     }
     try {
-      const res = await fetch('/api/admin/usuarios', {
+      const res = await fetchWithAuth('/api/admin/usuarios', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'create-user', email, password, role }),
+        body: JSON.stringify({ action: 'create-user', nome, email, password, role }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Erro ao criar');
@@ -175,9 +174,8 @@ export default function AdminPage() {
     if (!confirmAction.user) return;
 
     try {
-      const res = await fetch('/api/admin/usuarios', {
+      const res = await fetchWithAuth('/api/admin/usuarios', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: confirmAction.type === 'delete' ? 'delete-user' : 'restore-user',
           userId: confirmAction.user.id,
@@ -324,7 +322,7 @@ export default function AdminPage() {
             </div>
 
             {usuariosTab === 'ativos' && (
-              <UsuariosTable usuarios={usuarios.filter(u => u.ativo !== false)} loading={loading} currentUserEmail={authUser?.email} onEditRole={(user) => { setEditingUser(user); setEditingRole(user.role); setModalType('edit-role'); }} onResetPassword={(user) => { setEditingUser(user); setNewPassword(''); setConfirmPassword(''); setShowPassword(false); setModalType('reset-password'); }} onDelete={handleDeleteUser} />
+              <UsuariosTable usuarios={usuarios.filter(u => u.ativo !== false)} loading={loading} currentUserEmail={authUser?.email} onEditRole={(user) => { setEditingUser(user); setEditingRole(user.role); setEditingNome(user.nome || ''); setModalType('edit-role'); }} onResetPassword={(user) => { setEditingUser(user); setNewPassword(''); setConfirmPassword(''); setShowPassword(false); setModalType('reset-password'); }} onDelete={handleDeleteUser} />
             )}
 
             {usuariosTab === 'desativados' && (
@@ -434,7 +432,7 @@ export default function AdminPage() {
       )}
 
       {/* Modais */}
-      <ModalEditarRole isOpen={modalType === 'edit-role'} email={editingUser?.email || ''} role={editingRole} onRoleChange={setEditingRole} onConfirm={handleEditRole} onClose={() => { setModalType(null); setEditingUser(null); }} />
+      <ModalEditarRole isOpen={modalType === 'edit-role'} email={editingUser?.email || ''} role={editingRole} nome={editingNome} onRoleChange={setEditingRole} onNomeChange={setEditingNome} onConfirm={handleEditRole} onClose={() => { setModalType(null); setEditingUser(null); }} />
 
       <ModalResetarSenha isOpen={modalType === 'reset-password'} email={editingUser?.email || ''} password={newPassword} confirmPassword={confirmPassword} showPassword={showPassword} onPasswordChange={setNewPassword} onConfirmChange={setConfirmPassword} onShowPassword={() => setShowPassword(!showPassword)} onConfirm={handleResetPassword} onClose={() => { setModalType(null); setEditingUser(null); }} passwordRequirements={validatePassword(newPassword)} />
 

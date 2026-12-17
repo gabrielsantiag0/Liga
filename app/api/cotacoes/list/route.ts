@@ -1,32 +1,56 @@
 import { createClient } from '@supabase/supabase-js';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
-
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    console.log('[API/COTACOES/LIST] Buscando cotações com usuários...');
+    console.log('[API/COTACOES/LIST] Buscando cotações...');
 
-    // Raw query para JOIN com auth.users
-    const { data, error } = await supabase.rpc('get_cotacoes_with_users');
+    // Usar anon key para respeitar RLS
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    );
 
-    if (error) {
-      console.error('[API/COTACOES/LIST] Erro RPC:', error);
-      
-      // Fallback: Buscar sem join
-      const { data: cotacoes } = await supabase
-        .from('cotacoes')
-        .select('*')
-        .order('data_calculo', { ascending: false });
+    // Obter usuário da sessão
+    const { data: { user } } = await supabase.auth.getUser();
 
-      return NextResponse.json({ success: true, cotacoes: cotacoes || [] });
+    if (!user) {
+      console.error('[API/COTACOES/LIST] Usuário não autenticado');
+      return NextResponse.json({ success: false, cotacoes: [] }, { status: 401 });
     }
 
-    console.log(`[API/COTACOES/LIST] ✅ ${data?.length || 0} cotações encontradas`);
-    return NextResponse.json({ success: true, cotacoes: data || [] });
+    // Obter role do usuário
+    const { data: userData } = await supabase
+      .from('usuarios')
+      .select('perfil')
+      .eq('id', user.id)
+      .single();
+
+    const userRole = userData?.perfil || 'vendedor';
+
+    // Buscar cotações: admin/gerente veem tudo, vendedor vê só suas
+    let query = supabase
+      .from('cotacoes')
+      .select(`
+        *,
+        negociacoes!left(*)
+      `);
+
+    // Filtro por role
+    if (userRole === 'vendedor') {
+      query = query.eq('usuario_id', user.id);
+    }
+
+    const { data: cotacoes, error } = await query
+      .order('data_calculo', { ascending: false });
+
+    if (error) {
+      console.error('[API/COTACOES/LIST] Erro ao buscar:', error);
+      return NextResponse.json({ success: false, cotacoes: [] }, { status: 500 });
+    }
+
+    console.log(`[API/COTACOES/LIST] ✅ ${cotacoes?.length || 0} cotações encontradas para ${user.id}`);
+    return NextResponse.json({ success: true, cotacoes: cotacoes || [] });
   } catch (err) {
     console.error('[API/COTACOES/LIST] Erro:', err);
     return NextResponse.json({ success: false }, { status: 500 });

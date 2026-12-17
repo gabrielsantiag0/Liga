@@ -6,10 +6,11 @@ import { X, Eye, EyeOff } from 'lucide-react';
 interface ModalCriarUsuarioProps {
   isOpen: boolean;
   onClose: () => void;
-  onCriar: (email: string, role: string, senha: string) => void;
+  onCriar: (nome: string, email: string, role: string, senha: string) => void;
 }
 
 export default function ModalCriarUsuario({ isOpen, onClose, onCriar }: ModalCriarUsuarioProps) {
+  const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('vendedor');
   const [senha, setSenha] = useState('');
@@ -23,11 +24,12 @@ export default function ModalCriarUsuario({ isOpen, onClose, onCriar }: ModalCri
     return s.length >= 8 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s) && /[!@#$%^&*]/.test(s);
   };
 
-  const podeCrear = email && senha && confirmar && validarSenha(senha) && senha === confirmar;
+  const podeCrear = nome && email && senha && confirmar && validarSenha(senha) && senha === confirmar;
 
   const handleCriar = () => {
     if (podeCrear) {
-      onCriar(email, role, senha);
+      onCriar(nome, email, role, senha);
+      setNome('');
       setEmail('');
       setSenha('');
       setConfirmar('');
@@ -54,6 +56,17 @@ export default function ModalCriarUsuario({ isOpen, onClose, onCriar }: ModalCri
         </div>
 
         <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-300 mb-2">Nome Completo</label>
+            <input
+              type="text"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              placeholder="João Silva"
+              className="w-full bg-slate-700 text-white p-2 rounded border border-slate-600"
+            />
+          </div>
+
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
             <input 

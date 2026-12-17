@@ -5,6 +5,7 @@ import { Edit2, Trash2 } from 'lucide-react';
 interface Usuario {
   id: string;
   email: string;
+  nome?: string;
   role: string;
   created_at: string;
 }
@@ -34,6 +35,7 @@ export default function UsuariosTable({
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-slate-700">
+            <th className="text-left py-3 px-4 text-slate-300 font-semibold">Nome</th>
             <th className="text-left py-3 px-4 text-slate-300 font-semibold">Email</th>
             <th className="text-left py-3 px-4 text-slate-300 font-semibold">Role</th>
             <th className="text-left py-3 px-4 text-slate-300 font-semibold">Criado em</th>
@@ -43,7 +45,8 @@ export default function UsuariosTable({
         <tbody>
           {usuarios.map((user) => (
             <tr key={user.id} className="border-b border-slate-700 hover:bg-slate-700/30 transition">
-              <td className="py-3 px-4 text-white font-semibold">{user.email}</td>
+              <td className="py-3 px-4 text-white font-semibold">{user.nome || 'Sem nome'}</td>
+              <td className="py-3 px-4 text-slate-300">{user.email}</td>
               <td className="py-3 px-4">
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
                   user.role === 'admin' ? 'bg-red-500/20 text-red-300' :
@@ -61,13 +64,14 @@ export default function UsuariosTable({
                   <button
                     onClick={() => onEditRole(user)}
                     disabled={user.email === currentUserEmail}
-                    className={`px-3 py-1 font-medium rounded text-xs transition ${
+                    className={`p-2 rounded transition ${
                       user.email === currentUserEmail
-                        ? 'bg-slate-700 text-slate-500 cursor-not-allowed'
-                        : 'bg-blue-500/20 hover:bg-blue-500/30 text-blue-300'
+                        ? 'text-slate-500 cursor-not-allowed'
+                        : 'text-blue-300 hover:bg-blue-500/20'
                     }`}
+                    title="Editar usuário"
                   >
-                    <Edit2 size={14} className="inline mr-1" /> Role
+                    <Edit2 size={16} />
                   </button>
                   <button
                     onClick={() => onResetPassword(user)}

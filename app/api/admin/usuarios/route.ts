@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { action, userId, role, password, email } = body;
+    const { action, userId, role, password, email, nome } = body;
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false },
@@ -42,8 +42,9 @@ export async function POST(request: NextRequest) {
         .insert([{
           id: authData.user.id,
           email,
-          nome: email.split('@')[0],
+          nome: nome || email.split('@')[0],
           perfil: role || 'vendedor',
+          ativo: true,
         }]);
 
       if (dbError) throw dbError;
@@ -53,16 +54,19 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === 'update-role') {
-      // Atualizar role do usuário na tabela usuarios
+      // Atualizar role e nome do usuário na tabela usuarios
+      const updateData: any = { perfil: role };
+      if (nome) updateData.nome = nome;
+
       const { error } = await supabase
         .from('usuarios')
-        .update({ perfil: role })
+        .update(updateData)
         .eq('id', userId);
 
       if (error) throw error;
 
-      console.log(`[ADMIN API] Role atualizado para ${userId}: ${role}`);
-      return NextResponse.json({ success: true, message: 'Role atualizado com sucesso!' });
+      console.log(`[ADMIN API] Usuário atualizado ${userId}: Role=${role}, Nome=${nome}`);
+      return NextResponse.json({ success: true, message: 'Usuário atualizado com sucesso!' });
     }
 
     if (action === 'reset-password') {

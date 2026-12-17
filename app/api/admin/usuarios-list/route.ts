@@ -23,13 +23,13 @@ export async function GET(request: NextRequest) {
     });
 
     // Buscar usuários da tabela usuarios com seus roles (perfil)
-    const { data, error } = await supabase
+    const { data, error: dbError } = await supabase
       .from('usuarios')
-      .select('id, email, perfil, created_at, ativo');
+      .select('id, email, nome, perfil, created_at, ativo');
 
-    if (error) {
-      console.error('[ADMIN API] Erro ao buscar usuários:', error);
-      return NextResponse.json({ error: error.message }, { status: 500 });
+    if (dbError) {
+      console.error('[ADMIN API] Erro ao buscar usuários:', dbError);
+      return NextResponse.json({ error: dbError.message }, { status: 500 });
     }
 
     console.log('[ADMIN API] ✅ Usuários encontrados:', data?.length || 0);
@@ -40,6 +40,7 @@ export async function GET(request: NextRequest) {
       usuarios: data?.map((user) => ({
         id: user.id,
         email: user.email,
+        nome: user.nome,
         created_at: user.created_at,
         role: user.perfil || 'vendedor',
         ativo: user.ativo !== false,

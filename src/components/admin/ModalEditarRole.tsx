@@ -8,11 +8,13 @@ interface ModalEditarRoleProps {
   onClose: () => void;
   onConfirm: () => Promise<void>;
   role: string;
+  nome: string;
   onRoleChange: (role: string) => void;
+  onNomeChange: (nome: string) => void;
   roleAtual?: string;
 }
 
-export default function ModalEditarRole({ isOpen, onClose, onConfirm, role, onRoleChange }: ModalEditarRoleProps) {
+export default function ModalEditarRole({ isOpen, onClose, onConfirm, role, nome, onRoleChange, onNomeChange }: ModalEditarRoleProps) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -49,6 +51,16 @@ export default function ModalEditarRole({ isOpen, onClose, onConfirm, role, onRo
           <>
             <div className="space-y-4">
               <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Nome</label>
+                <input
+                  type="text"
+                  value={nome}
+                  onChange={(e) => onNomeChange(e.target.value)}
+                  placeholder="João Silva"
+                  className="w-full bg-slate-700 text-white p-2 rounded border border-slate-600"
+                />
+              </div>
+              <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">Novo Role</label>
                 <select
                   value={role}
@@ -79,8 +91,10 @@ export default function ModalEditarRole({ isOpen, onClose, onConfirm, role, onRo
           </>
         ) : (
           <>
-            <div className="bg-slate-700/50 rounded p-4 mb-4">
-              <p className="text-slate-300 text-sm">Tem certeza que deseja alterar o role do usuário para <span className="font-bold text-orange-400">{role.toUpperCase()}</span>?</p>
+            <div className="bg-slate-700/50 rounded p-4 mb-4 space-y-2">
+              <p className="text-slate-300 text-sm">Tem certeza que deseja atualizar:</p>
+              <p className="text-slate-300 text-sm">👤 Nome: <span className="font-bold text-blue-400">{nome}</span></p>
+              <p className="text-slate-300 text-sm">🔄 Role: <span className="font-bold text-orange-400">{role.toUpperCase()}</span>?</p>
             </div>
 
             <div className="flex gap-3">

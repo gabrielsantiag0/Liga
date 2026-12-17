@@ -58,7 +58,27 @@ export default function DashboardPage() {
     if (authLoading) return;
 
     if (authUser) {
-      setUser({ id: authUser.id, email: authUser.email });
+      // Buscar nome via API (usa service role)
+      console.log('[DASHBOARD] Buscando nome para:', authUser.email);
+      fetch('/api/auth/user-profile')
+        .then(res => res.json())
+        .then(data => {
+          console.log('[DASHBOARD] Perfil retornado:', data);
+          setUser({
+            id: authUser.id,
+            email: authUser.email,
+            nome: data.nome || authUser.email?.split('@')[0]
+          });
+        })
+        .catch(err => {
+          console.error('[DASHBOARD] Erro ao buscar perfil:', err);
+          setUser({
+            id: authUser.id,
+            email: authUser.email,
+            nome: authUser.email?.split('@')[0]
+          });
+        });
+
       setProfile(authUser.role || 'vendedor');
       setLoading(false);
 
@@ -171,11 +191,17 @@ export default function DashboardPage() {
 
   const fetchStats = async () => {
     try {
-      // Buscar negociações (mais preciso que cotações)
-      const { data: negociacoes } = await supabase
+      // Buscar negociações (sem JOIN por enquanto)
+      const { data: negociacoes, error } = await supabase
         .from('negociacoes')
         .select('*')
         .order('data_criacao', { ascending: false });
+
+      if (error) {
+        console.error('[DASHBOARD] Erro ao buscar negociações:', error);
+      } else {
+        console.log('[DASHBOARD] ✅ Negociações encontradas:', negociacoes?.length || 0);
+      }
 
       if (negociacoes) {
         const hoje = new Date().toLocaleDateString('pt-BR');
@@ -535,7 +561,7 @@ export default function DashboardPage() {
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-white">
-                  Bem-vindo, <span className="text-orange-400">{user?.email?.split('@')[0]}</span>!
+                  Bem-vindo, <span className="text-orange-400">{user?.nome || user?.email?.split('@')[0]}</span>!
                 </h2>
                 <p className="text-slate-400 text-sm">Sua conta está ativa e pronta para usar</p>
               </div>
@@ -698,15 +724,17 @@ export default function DashboardPage() {
                     <div key={idx} className="p-4 bg-slate-700/50 rounded-lg border border-slate-600 hover:border-orange-500/50 transition">
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex-1">
-                          <p className="font-semibold text-white text-lg">{cot.entrada?.marca} {cot.entrada?.modelo}</p>
-                          <p className="text-xs text-slate-400 mt-0.5">🚗 {cot.entrada?.ano_modelo} | R$ {(cot.entrada?.valor_fipe_centavos / 100).toLocaleString('pt-BR')}</p>
+                          <p className="font-semibold text-white text-lg">{cot.veiculo_marca} {cot.veiculo_modelo}</p>
+                          <p className="text-xs text-slate-400 mt-0.5">
+                            📍 {cot.veiculo_uf}
+                          </p>
                         </div>
                         <span className={`px-2 py-1 rounded text-xs font-semibold border ${getRespostaColor(cot.resposta_cliente || 'pendente')}`}>
                           {getRespostaLabel(cot.resposta_cliente || 'pendente')}
                         </span>
                       </div>
                       <div className="text-xs text-slate-400 space-y-0.5 border-t border-slate-600 pt-2 mt-2">
-                        <p>👤 Vendedor: <span className="text-slate-300">{cot.vendedor_nome || 'Lead Externo'}</span></p>
+                        <p>👤 Vendedor: <span className="text-slate-300">{cot.usuarios?.nome ? cot.usuarios.nome : 'Cliente Direto'}</span></p>
                         <p>👥 Cliente: <span className="text-slate-300">{cot.cliente_nome || 'Cliente'}</span></p>
                         <p>📧 Email: <span className="text-slate-300">{cot.cliente_email || 'não informado'}</span></p>
                         <p>📅 Data: <span className="text-slate-300">{new Date(cot.data_criacao).toLocaleDateString('pt-BR')}</span></p>
