@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     );
 
     // Obter usuário da sessão
-    const { data: { user } } = await supabase.auth.getUser(token);
+    const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
       console.error('[API/COTACOES/LIST] Usuário não autenticado');
