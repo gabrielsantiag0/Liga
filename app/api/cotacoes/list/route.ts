@@ -40,10 +40,7 @@ export async function GET(request: NextRequest) {
     // Buscar cotações: admin/gerente veem tudo, vendedor vê só suas
     let query = supabase
       .from('cotacoes')
-      .select(`
-        *,
-        negociacoes!left(*)
-      `);
+      .select('*');
 
     // Filtro por role
     if (userRole === 'vendedor') {
