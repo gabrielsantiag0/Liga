@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
 
     const { data: userData, error } = await supabaseAdmin
       .from('usuarios')
-      .select('nome, perfil')
+      .select('nome, perfil, empresa_id')
       .eq('email', userEmail)
       .maybeSingle();
 
@@ -57,7 +57,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       nome: userData?.nome || userEmail?.split('@')[0],
-      perfil: userData?.perfil || 'vendedor'
+      perfil: userData?.perfil || 'vendedor',
+      empresa_id: userData?.empresa_id || 'liga-padrao'
     });
   } catch (err) {
     console.error('[AUTH/PROFILE] Erro:', err);

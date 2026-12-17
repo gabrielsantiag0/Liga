@@ -77,7 +77,8 @@ export default function DashboardPage() {
             setUser({
               id: authUser.id,
               email: authUser.email,
-              nome: data.nome || authUser.email?.split('@')[0]
+              nome: data.nome || authUser.email?.split('@')[0],
+              empresa_id: data.empresa_id || 'liga-padrao'
             });
           })
           .catch(err => {
@@ -85,7 +86,8 @@ export default function DashboardPage() {
             setUser({
               id: authUser.id,
               email: authUser.email,
-              nome: authUser.email?.split('@')[0]
+              nome: authUser.email?.split('@')[0],
+              empresa_id: 'liga-padrao'
             });
           });
       });
@@ -202,11 +204,20 @@ export default function DashboardPage() {
 
   const fetchStats = async () => {
     try {
-      // Buscar negociações (sem JOIN por enquanto)
-      const { data: negociacoes, error } = await supabase
+      // Buscar negociações com filtro por role
+      let query = supabase
         .from('negociacoes')
         .select('*')
         .order('data_criacao', { ascending: false });
+
+      // Filtros por role
+      if (profile === 'vendedor') {
+        // Vendedor vê apenas suas próprias
+        query = query.eq('usuario_id', authUser?.id);
+      }
+      // Admin e Gerente veem tudo (sem filtro)
+
+      const { data: negociacoes, error } = await query;
 
       if (error) {
         console.error('[DASHBOARD] Erro ao buscar negociações:', error);
