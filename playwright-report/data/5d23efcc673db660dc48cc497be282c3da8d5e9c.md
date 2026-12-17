@@ -1,0 +1,211 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: full-flow.spec.ts >> 🚗 LIGA Quotation - E2E Full Flow >> 8️⃣ Logout e Voltar para Login
+- Location: e2e\full-flow.spec.ts:168:3
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e6]:
+      - img "LIGA" [ref=e8]
+      - generic [ref=e9]:
+        - link "Clique para editar perfil" [ref=e10] [cursor=pointer]:
+          - /url: /perfil
+        - button [ref=e14]
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - paragraph [ref=e20]: Negociações
+          - paragraph [ref=e25]: "55"
+          - paragraph [ref=e26]: Total de cotações
+        - generic [ref=e27]:
+          - paragraph [ref=e29]: Taxa Média
+          - paragraph [ref=e34]: 87%
+          - paragraph [ref=e35]: Cotações válidas
+        - generic [ref=e36]:
+          - paragraph [ref=e38]: Fora Tabela
+          - paragraph [ref=e43]: "7"
+          - paragraph [ref=e44]: Acima do teto
+        - generic [ref=e45]:
+          - paragraph [ref=e47]: Hoje
+          - paragraph [ref=e51]: "40"
+          - paragraph [ref=e52]: Cotações realizadas
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - generic [ref=e56]: A
+            - generic [ref=e57]:
+              - heading "Bem-vindo, admin!" [level=2] [ref=e58]
+              - paragraph [ref=e59]: Sua conta está ativa e pronta para usar
+          - generic [ref=e60]:
+            - generic [ref=e62]:
+              - text: Email
+              - paragraph [ref=e63]: admin@liga.test
+            - generic [ref=e68]:
+              - text: Perfil
+              - paragraph [ref=e69]: admin
+            - generic [ref=e73]:
+              - generic [ref=e74]:
+                - text: Status
+                - paragraph [ref=e75]: Ativo e Verificado
+              - generic [ref=e76]: Ativo
+        - generic [ref=e80]:
+          - heading "Ações Rápidas" [level=2] [ref=e81]
+          - generic [ref=e82]:
+            - button "Nova Cotação" [ref=e83]
+            - button "Histórico de Cotações" [ref=e87]
+            - button "Ver Relatórios" [ref=e92]
+            - button "Funil de Vendas" [ref=e95]
+            - button "Painel Admin" [ref=e99]
+            - button "Suporte" [ref=e103]
+      - generic [ref=e106]:
+        - heading "📈 Analytics" [level=2] [ref=e107]
+        - generic [ref=e108]:
+          - generic [ref=e109]:
+            - heading "Cotações por Status" [level=3] [ref=e110]
+            - application [ref=e113]:
+              - generic [ref=e135]:
+                - generic [ref=e136]:
+                  - generic [ref=e137]: Válidas
+                  - generic [ref=e139]: Fora Tabela
+                - generic [ref=e141]:
+                  - generic [ref=e142]: "0"
+                  - generic [ref=e144]: "15"
+                  - generic [ref=e146]: "30"
+                  - generic [ref=e148]: "45"
+                  - generic [ref=e150]: "60"
+          - generic [ref=e152]:
+            - heading "Top 5 Marcas" [level=3] [ref=e153]
+            - application [ref=e156]:
+              - generic [ref=e178]:
+                - generic [ref=e179]:
+                  - generic [ref=e180]: "0"
+                  - generic [ref=e182]: "2"
+                  - generic [ref=e184]: "4"
+                  - generic [ref=e186]: "6"
+                  - generic [ref=e188]: "8"
+                - generic [ref=e190]:
+                  - generic [ref=e191]: GM -Chevrolet
+                  - generic [ref=e193]: Hyundai
+      - generic [ref=e195]:
+        - generic [ref=e196]:
+          - heading "📊 Cotações Recentes" [level=2] [ref=e197]
+          - button "Ver Histórico Completo →" [ref=e198]
+        - generic [ref=e199]:
+          - table [ref=e200]:
+            - rowgroup [ref=e201]:
+              - row [ref=e202]:
+                - columnheader "#" [ref=e203]
+                - columnheader "Usuário" [ref=e204]
+                - columnheader "Marca" [ref=e205]
+                - columnheader "Modelo" [ref=e206]
+                - columnheader "Valor FIPE" [ref=e207]
+                - columnheader "Data / Hora" [ref=e208]
+                - columnheader "Arquivo" [ref=e209]
+                - columnheader "Status" [ref=e210]
+            - rowgroup [ref=e211]:
+              - row [ref=e212]:
+                - cell "#55" [ref=e213]
+                - cell "Sistema" [ref=e214]
+                - cell "GM - Chevrolet" [ref=e215]
+                - cell "Corsa Sed. Maxx 1.4 8V EC" [ref=e216]
+                - cell "R$ 28.860,00" [ref=e217]
+                - cell "16/12/2026 19:00" [ref=e218]
+                - cell "✓ Ativa" [ref=e219]
+                - cell "✓ Válida" [ref=e220]
+              - row [ref=e221]:
+                - cell "#54" [ref=e222]
+                - cell "Sistema" [ref=e223]
+                - cell "GM - Chevrolet" [ref=e224]
+                - cell "Corsa Sed. Maxx 1.4 8V EC" [ref=e225]
+                - cell "R$ 28.860,00" [ref=e226]
+                - cell "16/12/2026 19:00" [ref=e227]
+                - cell "✓ Ativa" [ref=e228]
+                - cell "✓ Válida" [ref=e229]
+              - row [ref=e230]:
+                - cell "#53" [ref=e231]
+                - cell "Sistema" [ref=e232]
+                - cell "GM - Chevrolet" [ref=e233]
+                - cell "Corsa Sed. Maxx 1.4 8V EC" [ref=e234]
+                - cell "R$ 28.860,00" [ref=e235]
+                - cell "16/12/2026 19:00" [ref=e236]
+                - cell "✓ Ativa" [ref=e237]
+                - cell "✓ Válida" [ref=e238]
+              - row [ref=e239]:
+                - cell "#52" [ref=e240]
+                - cell "Sistema" [ref=e241]
+                - cell "GM - Chevrolet" [ref=e242]
+                - cell "Corsa Sed. Maxx 1.4 8V EC" [ref=e243]
+                - cell "R$ 28.860,00" [ref=e244]
+                - cell "16/12/2026 18:59" [ref=e245]
+                - cell "✓ Ativa" [ref=e246]
+                - cell "✓ Válida" [ref=e247]
+              - row [ref=e248]:
+                - cell "#51" [ref=e249]
+                - cell "Sistema" [ref=e250]
+                - cell "GM - Chevrolet" [ref=e251]
+                - cell "Corsa Sed. Maxx 1.4 8V EC" [ref=e252]
+                - cell "R$ 28.860,00" [ref=e253]
+                - cell "16/12/2026 18:59" [ref=e254]
+                - cell "✓ Ativa" [ref=e255]
+                - cell "✓ Válida" [ref=e256]
+          - generic [ref=e257]:
+            - generic [ref=e258]: Página 1 de 2
+            - generic [ref=e259]:
+              - button "← Anterior" [disabled] [ref=e260]
+              - button "Próximo →" [ref=e261]
+  - contentinfo [ref=e262]:
+    - generic [ref=e263]:
+      - generic [ref=e264]:
+        - generic [ref=e265]:
+          - heading "🚗 LIGA Quotation" [level=3] [ref=e266]
+          - paragraph [ref=e267]: Sistema inteligente de cotação de seguros veiculares
+        - generic [ref=e268]:
+          - heading "Links" [level=4] [ref=e269]
+          - generic [ref=e270]:
+            - link "Dashboard" [ref=e271]:
+              - /url: ""
+            - link "Histórico" [ref=e272]:
+              - /url: /historico
+            - link "Perfil" [ref=e273]:
+              - /url: /perfil
+        - generic [ref=e274]:
+          - heading "Desenvolvedor" [level=4] [ref=e275]
+          - generic [ref=e276]:
+            - paragraph [ref=e277]: Desenvolvido por Gabriel Santiago
+            - generic [ref=e278]:
+              - link "GitHub" [ref=e279]:
+                - /url: https://github.com/gabrielsantiag0
+              - link "LinkedIn" [ref=e283]:
+                - /url: https://linkedin.com/in/gabrielmsantiago
+              - link "Email" [ref=e287]:
+                - /url: mailto:Gabrielleandrosantiago9@gmail.com
+      - generic [ref=e292]:
+        - paragraph [ref=e293]: © 2026 Gabriel Santiago. Todos os direitos reservados.
+        - generic [ref=e294]:
+          - link "Privacidade" [ref=e295]:
+            - /url: "#"
+          - link "Termos" [ref=e296]:
+            - /url: "#"
+          - link "Suporte" [ref=e297]:
+            - /url: "#"
+  - generic [ref=e300]:
+    - generic [ref=e301]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=e304]
+  - alert [ref=e308]
+  - generic [aria-hidden] [ref=e309]: GM - Chevrolet
+```

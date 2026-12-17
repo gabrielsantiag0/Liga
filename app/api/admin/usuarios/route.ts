@@ -68,13 +68,41 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === 'delete-user') {
-      // Deletar usuário
-      const { error } = await supabase.auth.admin.deleteUser(userId);
+      // Soft delete: Desativar usuário ao invés de deletar
+      try {
+        // Marcar como inativo na tabela usuarios
+        const { error: dbError } = await supabase
+          .from('usuarios')
+          .update({ ativo: false })
+          .eq('id', userId);
 
-      if (error) throw error;
+        if (dbError) throw dbError;
 
-      console.log(`[ADMIN API] Usuário deletado: ${userId}`);
-      return NextResponse.json({ success: true, message: 'Usuário deletado com sucesso' });
+        console.log(`[ADMIN API] Usuário desativado: ${userId}`);
+        return NextResponse.json({ success: true, message: 'Usuário desativado com sucesso!' });
+      } catch (err: any) {
+        console.error('[ADMIN API] Erro ao desativar:', err);
+        throw err;
+      }
+    }
+
+    if (action === 'restore-user') {
+      // Restaurar usuário desativado
+      try {
+        // Marcar como ativo novamente
+        const { error: dbError } = await supabase
+          .from('usuarios')
+          .update({ ativo: true })
+          .eq('id', userId);
+
+        if (dbError) throw dbError;
+
+        console.log(`[ADMIN API] Usuário restaurado: ${userId}`);
+        return NextResponse.json({ success: true, message: 'Usuário restaurado com sucesso!' });
+      } catch (err: any) {
+        console.error('[ADMIN API] Erro ao restaurar:', err);
+        throw err;
+      }
     }
 
     return NextResponse.json({ error: 'Ação inválida' }, { status: 400 });

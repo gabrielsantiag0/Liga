@@ -22,6 +22,7 @@ interface Usuario {
   email: string;
   role: string;
   created_at: string;
+  ativo?: boolean;
 }
 
 export default function AdminPage() {
@@ -30,10 +31,12 @@ export default function AdminPage() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('usuarios');
+  const [usuariosTab, setUsuariosTab] = useState<'ativos' | 'desativados'>('ativos');
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalType, setModalType] = useState<ModalType>(null);
   const [editingUser, setEditingUser] = useState<Usuario | null>(null);
+  const [confirmAction, setConfirmAction] = useState<{ type: 'restore' | 'delete'; user: Usuario | null }>({ type: 'restore', user: null });
 
   // Estados para modais
   const [editingRole, setEditingRole] = useState('');
@@ -156,6 +159,42 @@ export default function AdminPage() {
     }
   };
 
+  const handleDeleteUser = (user: Usuario) => {
+    if (user.email === authUser?.email) {
+      toast.error('Você não pode deletar sua própria conta!');
+      return;
+    }
+    setConfirmAction({ type: 'delete', user });
+  };
+
+  const handleRestoreUser = (user: Usuario) => {
+    setConfirmAction({ type: 'restore', user });
+  };
+
+  const confirmUserAction = async () => {
+    if (!confirmAction.user) return;
+
+    try {
+      const res = await fetch('/api/admin/usuarios', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: confirmAction.type === 'delete' ? 'delete-user' : 'restore-user',
+          userId: confirmAction.user.id,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      const msg = confirmAction.type === 'delete' ? 'Usuário desativado com sucesso!' : 'Usuário restaurado com sucesso!';
+      toast.success(msg);
+      setConfirmAction({ type: 'restore', user: null });
+      fetchUsuarios();
+    } catch (err: any) {
+      toast.error(err.message);
+    }
+  };
+
   const handleSaveConfiguracoes = async () => {
     try {
       const res = await fetch('/api/admin/configuracoes', {
@@ -259,7 +298,84 @@ export default function AdminPage() {
                 <Plus size={18} /> Novo
               </button>
             </div>
-            <UsuariosTable usuarios={usuarios} loading={loading} currentUserEmail={authUser?.email} onEditRole={(user) => { setEditingUser(user); setEditingRole(user.role); setModalType('edit-role'); }} onResetPassword={(user) => { setEditingUser(user); setNewPassword(''); setConfirmPassword(''); setShowPassword(false); setModalType('reset-password'); }} />
+
+            {/* Abas: Ativos e Desativados */}
+            <div className="flex gap-4 mb-6 border-b border-slate-700">
+              <button
+                onClick={() => setUsuariosTab('ativos')}
+                className={`pb-3 px-4 font-medium transition ${
+                  usuariosTab === 'ativos'
+                    ? 'border-b-2 border-orange-500 text-orange-500'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                ✅ Ativos ({usuarios.filter(u => u.ativo !== false).length})
+              </button>
+              <button
+                onClick={() => setUsuariosTab('desativados')}
+                className={`pb-3 px-4 font-medium transition ${
+                  usuariosTab === 'desativados'
+                    ? 'border-b-2 border-orange-500 text-orange-500'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                ❌ Desativados ({usuarios.filter(u => u.ativo === false).length})
+              </button>
+            </div>
+
+            {usuariosTab === 'ativos' && (
+              <UsuariosTable usuarios={usuarios.filter(u => u.ativo !== false)} loading={loading} currentUserEmail={authUser?.email} onEditRole={(user) => { setEditingUser(user); setEditingRole(user.role); setModalType('edit-role'); }} onResetPassword={(user) => { setEditingUser(user); setNewPassword(''); setConfirmPassword(''); setShowPassword(false); setModalType('reset-password'); }} onDelete={handleDeleteUser} />
+            )}
+
+            {usuariosTab === 'desativados' && (
+              <div>
+                {usuarios.filter(u => u.ativo === false).length === 0 ? (
+                  <div className="text-slate-400 text-center py-8">
+                    <p>Nenhum usuário desativado</p>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b border-slate-700">
+                          <th className="text-left py-3 px-4 text-slate-300 font-semibold">Email</th>
+                          <th className="text-left py-3 px-4 text-slate-300 font-semibold">Role</th>
+                          <th className="text-left py-3 px-4 text-slate-300 font-semibold">Desativado em</th>
+                          <th className="text-right py-3 px-4 text-slate-300 font-semibold">Ações</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {usuarios.filter(u => u.ativo === false).map((user) => (
+                          <tr key={user.id} className="border-b border-slate-700 hover:bg-slate-700/30 transition">
+                            <td className="py-3 px-4 text-white font-semibold">{user.email}</td>
+                            <td className="py-3 px-4">
+                              <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                                user.role === 'admin' ? 'bg-red-500/20 text-red-300' :
+                                user.role === 'gerente' ? 'bg-blue-500/20 text-blue-300' :
+                                'bg-slate-600 text-slate-300'
+                              }`}>
+                                {user.role}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 text-slate-400 text-xs">
+                              {new Date(user.created_at).toLocaleDateString('pt-BR')}
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              <button
+                                onClick={() => handleRestoreUser(user)}
+                                className="px-3 py-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 font-medium rounded text-xs transition"
+                              >
+                                ✅ Restaurar
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -283,6 +399,40 @@ export default function AdminPage() {
         )}
       </div>
 
+      {/* Modal de Confirmação */}
+      {confirmAction.user && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 rounded-lg">
+          <div className="bg-slate-800 rounded-2xl border border-slate-700 p-8 max-w-sm mx-4">
+            <h3 className="text-xl font-bold text-white mb-4">
+              {confirmAction.type === 'delete' ? '⚠️ Desativar Usuário' : '✅ Restaurar Usuário'}
+            </h3>
+            <p className="text-slate-300 mb-6">
+              {confirmAction.type === 'delete'
+                ? `Tem certeza que deseja desativar ${confirmAction.user.email}? Esta ação é reversível e o usuário poderá ser restaurado depois.`
+                : `Tem certeza que deseja restaurar ${confirmAction.user.email}? O usuário voltará a ter acesso ao sistema.`}
+            </p>
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setConfirmAction({ type: 'restore', user: null })}
+                className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition"
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={confirmUserAction}
+                className={`px-4 py-2 font-medium rounded-lg transition text-white ${
+                  confirmAction.type === 'delete'
+                    ? 'bg-red-500/20 hover:bg-red-500/30 text-red-300'
+                    : 'bg-green-500/20 hover:bg-green-500/30 text-green-300'
+                }`}
+              >
+                {confirmAction.type === 'delete' ? 'Desativar' : 'Restaurar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modais */}
       <ModalEditarRole isOpen={modalType === 'edit-role'} email={editingUser?.email || ''} role={editingRole} onRoleChange={setEditingRole} onConfirm={handleEditRole} onClose={() => { setModalType(null); setEditingUser(null); }} />
 
@@ -300,3 +450,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+// Será adicionado logo

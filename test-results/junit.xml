@@ -1,0 +1,1783 @@
+<testsuites id="" name="" tests="50" failures="20" skipped="0" errors="24" time="157.983845">
+<testsuite name="full-flow.spec.ts" timestamp="2026-12-16T20:38:51.002Z" hostname="chromium" tests="10" failures="4" skipped="0" time="192.921" errors="4">
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard" classname="full-flow.spec.ts" time="10.436">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveTitle(expected) failed" type="expect.toHaveTitle">
+<![CDATA[  [chromium] › full-flow.spec.ts:13:3 › 🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard 
+
+    Error: expect(page).toHaveTitle(expected) failed
+
+    Expected pattern: /LIGA/
+    Received string:  "Liga Quotation - Sistema de Cotações"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveTitle" with timeout 5000ms
+        13 × locator resolved to <html lang="pt-BR" class="scroll-smooth">…</html>
+           - unexpected value "Liga Quotation - Sistema de Cotações"
+
+
+      13 |   test('1️⃣ Login com Admin e Acessar Dashboard', async ({ page }) => {
+      14 |     // Verificar se está na página de login
+    > 15 |     await expect(page).toHaveTitle(/LIGA/);
+         |                        ^
+      16 |
+      17 |     // Preencher credenciais
+      18 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta)" classname="full-flow.spec.ts" time="30.528">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [chromium] › full-flow.spec.ts:32:3 › 🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      41 |
+      42 |     // Preencher dados do veículo
+    > 43 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      44 |     await page.waitForSelector('text=Hyundai');
+      45 |     await page.click('text=Hyundai');
+      46 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:43:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01)" classname="full-flow.spec.ts" time="30.607">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [chromium] › full-flow.spec.ts:69:3 › 🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      75 |
+      76 |     // Preencher dados P01
+    > 77 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      78 |     await page.click('text=Hyundai');
+      79 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      80 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:77:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta" classname="full-flow.spec.ts" time="31.36">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [chromium] › full-flow.spec.ts:98:3 › 🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      104 |
+      105 |     // Preencher dados
+    > 106 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+          |                ^
+      107 |     await page.click('text=Hyundai');
+      108 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      109 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:106:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações" classname="full-flow.spec.ts" time="12.15">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › full-flow.spec.ts:127:3 › 🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Histórico')
+    Expected: visible
+    Error: strict mode violation: locator('text=Histórico') resolved to 2 elements:
+        1) <p class="text-white">Carregando histórico...</p> aka getByText('Carregando histórico...')
+        2) <a href="/historico" class="text-slate-400 hover:text-orange-400 transition">Histórico</a> aka getByRole('link', { name: 'Histórico' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Histórico') with timeout 5000ms
+      - waiting for locator('text=Histórico')
+
+
+      136 |
+      137 |     // Verificar que histórico carregou
+    > 138 |     await expect(page.locator('text=Histórico')).toBeVisible({ timeout: 5000 });
+          |                                                  ^
+      139 |
+      140 |     // Verificar que temos cotações listadas
+      141 |     await expect(page.locator('table, [role="grid"]')).toBeVisible();
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:138:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel" classname="full-flow.spec.ts" time="10.017">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › full-flow.spec.ts:144:3 › 🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Usuários')
+    Expected: visible
+    Error: strict mode violation: locator('text=Usuários') resolved to 3 elements:
+        1) <div class="hidden md:flex items-center gap-6">…</div> aka getByText('Usuário LogadoUsuárioSair')
+        2) <button class="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition whitespace-nowrap bg-orange-500 text-white">…</button> aka getByRole('button', { name: 'Usuários' })
+        3) <h2 class="text-2xl font-bold text-white">…</h2> aka getByRole('heading', { name: '👥 Usuários (0)' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Usuários') with timeout 5000ms
+      - waiting for locator('text=Usuários')
+
+
+      152 |
+      153 |     // Verificar que temos abas do admin
+    > 154 |     await expect(page.locator('text=Usuários')).toBeVisible({ timeout: 5000 });
+          |                                                 ^
+      155 |     await expect(page.locator('text=Tabelas')).toBeVisible();
+      156 |   });
+      157 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:154:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 7️⃣ Visualizar Proposta Pública (sem login)" classname="full-flow.spec.ts" time="14.244">
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login" classname="full-flow.spec.ts" time="13.323">
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile)" classname="full-flow.spec.ts" time="9.82">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › full-flow.spec.ts:183:3 › 🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('input[placeholder*="Marca"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('input[placeholder*="Marca"]') with timeout 5000ms
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      198 |
+      199 |     // Verificar que inputs estão visíveis no mobile
+    > 200 |     await expect(page.locator('input[placeholder*="Marca"]')).toBeVisible();
+          |                                                               ^
+      201 |   });
+      202 |
+      203 |   test('🔟 Validação de Erros e Tratamento', async ({ page }) => {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:200:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--chromium\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento" classname="full-flow.spec.ts" time="30.436">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [chromium] › full-flow.spec.ts:203:3 › 🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Calcular")')
+        - locator resolved to <button disabled class="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 bg-slate-700 text-slate-400 opacity-50">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      211 |
+      212 |     // Tentar calcular sem preencher dados
+    > 213 |     await page.click('button:has-text("Calcular")');
+          |                ^
+      214 |
+      215 |     // Deve aparecer mensagem de erro
+      216 |     await expect(page.locator('text=obrigatório, erro, inválido', {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:213:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-chromium\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="full-flow.spec.ts" timestamp="2026-12-16T20:38:51.002Z" hostname="firefox" tests="10" failures="4" skipped="0" time="213.579" errors="6">
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard" classname="full-flow.spec.ts" time="8.194">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-firefox\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveTitle(expected) failed" type="expect.toHaveTitle">
+<![CDATA[  [firefox] › full-flow.spec.ts:13:3 › 🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard 
+
+    Error: expect(page).toHaveTitle(expected) failed
+
+    Expected pattern: /LIGA/
+    Received string:  "Liga Quotation - Sistema de Cotações"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveTitle" with timeout 5000ms
+        12 × locator resolved to <html lang="pt-BR" class="scroll-smooth">…</html>
+           - unexpected value "Liga Quotation - Sistema de Cotações"
+
+
+      13 |   test('1️⃣ Login com Admin e Acessar Dashboard', async ({ page }) => {
+      14 |     // Verificar se está na página de login
+    > 15 |     await expect(page).toHaveTitle(/LIGA/);
+         |                        ^
+      16 |
+      17 |     // Preencher credenciais
+      18 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-firefox\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta)" classname="full-flow.spec.ts" time="30.747">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--firefox\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [firefox] › full-flow.spec.ts:32:3 › 🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/dashboard" until "load"
+    ============================================================
+
+      35 |     await page.fill('input[type="password"]', ADMIN_PASSWORD);
+      36 |     await page.click('button:has-text("Entrar")');
+    > 37 |     await page.waitForURL('**/dashboard');
+         |                ^
+      38 |
+      39 |     // Ir para página de cotação
+      40 |     await page.goto(`${BASE_URL}/cotacao`);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:37:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--firefox\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01)" classname="full-flow.spec.ts" time="30.787">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--firefox\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [firefox] › full-flow.spec.ts:69:3 › 🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Entrar")')
+        - locator resolved to <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">Entrar</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing click action
+
+
+      71 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+      72 |     await page.fill('input[type="password"]', ADMIN_PASSWORD);
+    > 73 |     await page.click('button:has-text("Entrar")');
+         |                ^
+      74 |     await page.goto(`${BASE_URL}/cotacao`);
+      75 |
+      76 |     // Preencher dados P01
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:73:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--firefox\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta" classname="full-flow.spec.ts" time="33.256">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-firefox\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [firefox] › full-flow.spec.ts:98:3 › 🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      104 |
+      105 |     // Preencher dados
+    > 106 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+          |                ^
+      107 |     await page.click('text=Hyundai');
+      108 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      109 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:106:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-firefox\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações" classname="full-flow.spec.ts" time="10.68">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-firefox\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [firefox] › full-flow.spec.ts:127:3 › 🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Histórico')
+    Expected: visible
+    Error: strict mode violation: locator('text=Histórico') resolved to 2 elements:
+        1) <p class="text-white">Carregando histórico...</p> aka getByText('Carregando histórico...')
+        2) <a href="/historico" class="text-slate-400 hover:text-orange-400 transition">Histórico</a> aka getByRole('link', { name: 'Histórico' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Histórico') with timeout 5000ms
+      - waiting for locator('text=Histórico')
+
+
+      136 |
+      137 |     // Verificar que histórico carregou
+    > 138 |     await expect(page.locator('text=Histórico')).toBeVisible({ timeout: 5000 });
+          |                                                  ^
+      139 |
+      140 |     // Verificar que temos cotações listadas
+      141 |     await expect(page.locator('table, [role="grid"]')).toBeVisible();
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:138:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-firefox\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel" classname="full-flow.spec.ts" time="24.195">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-firefox\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [firefox] › full-flow.spec.ts:144:3 › 🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Usuários')
+    Expected: visible
+    Error: strict mode violation: locator('text=Usuários') resolved to 3 elements:
+        1) <div class="hidden md:flex items-center gap-6">…</div> aka getByText('Usuário LogadoUsuárioSair')
+        2) <button class="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition whitespace-nowrap bg-orange-500 text-white">…</button> aka getByRole('button', { name: 'Usuários' })
+        ...
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Usuários') with timeout 5000ms
+      - waiting for locator('text=Usuários')
+
+
+      152 |
+      153 |     // Verificar que temos abas do admin
+    > 154 |     await expect(page.locator('text=Usuários')).toBeVisible({ timeout: 5000 });
+          |                                                 ^
+      155 |     await expect(page.locator('text=Tabelas')).toBeVisible();
+      156 |   });
+      157 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:154:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-firefox\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 7️⃣ Visualizar Proposta Pública (sem login)" classname="full-flow.spec.ts" time="3.852">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-849fe-Proposta-Pública-sem-login--firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-849fe-Proposta-Pública-sem-login--firefox\error-context.md]]
+]]>
+</system-out>
+<error message="page.goto: NS_BINDING_ABORTED; maybe frame was detached?" type="Error">
+<![CDATA[  [firefox] › full-flow.spec.ts:158:3 › 🚗 LIGA Quotation - E2E Full Flow › 7️⃣ Visualizar Proposta Pública (sem login) 
+
+    Error: page.goto: NS_BINDING_ABORTED; maybe frame was detached?
+    Call log:
+      - navigating to "http://localhost:3000/proposta/example-uuid", waiting until "load"
+
+
+      159 |     // Ir direto para uma proposta sem login
+      160 |     // Usar um UUID de exemplo (em produção seria uma proposta real)
+    > 161 |     await page.goto(`${BASE_URL}/proposta/example-uuid`);
+          |                ^
+      162 |
+      163 |     // Verificar que a página carregou
+      164 |     // (pode mostrar mensagem de cotação não encontrada, o que é ok)
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:161:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-849fe-Proposta-Pública-sem-login--firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-849fe-Proposta-Pública-sem-login--firefox\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login" classname="full-flow.spec.ts" time="30.426">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-firefox\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [firefox] › full-flow.spec.ts:168:3 › 🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Entrar")')
+        - locator resolved to <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">Entrar</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing click action
+
+
+      170 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+      171 |     await page.fill('input[type="password"]', ADMIN_PASSWORD);
+    > 172 |     await page.click('button:has-text("Entrar")');
+          |                ^
+      173 |     await page.waitForURL('**/dashboard');
+      174 |
+      175 |     // Clicar em logout
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:172:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-firefox\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile)" classname="full-flow.spec.ts" time="11.115">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--firefox\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [firefox] › full-flow.spec.ts:183:3 › 🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('input[placeholder*="Marca"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('input[placeholder*="Marca"]') with timeout 5000ms
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      198 |
+      199 |     // Verificar que inputs estão visíveis no mobile
+    > 200 |     await expect(page.locator('input[placeholder*="Marca"]')).toBeVisible();
+          |                                                               ^
+      201 |   });
+      202 |
+      203 |   test('🔟 Validação de Erros e Tratamento', async ({ page }) => {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:200:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--firefox\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento" classname="full-flow.spec.ts" time="30.327">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-firefox\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [firefox] › full-flow.spec.ts:203:3 › 🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Entrar")')
+        - locator resolved to <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">Entrar</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      205 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+      206 |     await page.fill('input[type="password"]', ADMIN_PASSWORD);
+    > 207 |     await page.click('button:has-text("Entrar")');
+          |                ^
+      208 |
+      209 |     // Ir para cotação
+      210 |     await page.goto(`${BASE_URL}/cotacao`);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:207:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-firefox\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="full-flow.spec.ts" timestamp="2026-12-16T20:38:51.002Z" hostname="webkit" tests="10" failures="4" skipped="0" time="156.589" errors="4">
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard" classname="full-flow.spec.ts" time="10.077">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-webkit\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveTitle(expected) failed" type="expect.toHaveTitle">
+<![CDATA[  [webkit] › full-flow.spec.ts:13:3 › 🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard 
+
+    Error: expect(page).toHaveTitle(expected) failed
+
+    Expected pattern: /LIGA/
+    Received string:  "Liga Quotation - Sistema de Cotações"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveTitle" with timeout 5000ms
+        12 × locator resolved to <html lang="pt-BR" class="scroll-smooth">…</html>
+           - unexpected value "Liga Quotation - Sistema de Cotações"
+
+
+      13 |   test('1️⃣ Login com Admin e Acessar Dashboard', async ({ page }) => {
+      14 |     // Verificar se está na página de login
+    > 15 |     await expect(page).toHaveTitle(/LIGA/);
+         |                        ^
+      16 |
+      17 |     // Preencher credenciais
+      18 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-webkit\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta)" classname="full-flow.spec.ts" time="30.598">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--webkit\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [webkit] › full-flow.spec.ts:32:3 › 🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Entrar")')
+        - locator resolved to <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">Entrar</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        48 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      34 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+      35 |     await page.fill('input[type="password"]', ADMIN_PASSWORD);
+    > 36 |     await page.click('button:has-text("Entrar")');
+         |                ^
+      37 |     await page.waitForURL('**/dashboard');
+      38 |
+      39 |     // Ir para página de cotação
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:36:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--webkit\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01)" classname="full-flow.spec.ts" time="30.416">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--webkit\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [webkit] › full-flow.spec.ts:69:3 › 🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      75 |
+      76 |     // Preencher dados P01
+    > 77 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      78 |     await page.click('text=Hyundai');
+      79 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      80 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:77:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--webkit\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta" classname="full-flow.spec.ts" time="30.465">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-webkit\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [webkit] › full-flow.spec.ts:98:3 › 🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      104 |
+      105 |     // Preencher dados
+    > 106 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+          |                ^
+      107 |     await page.click('text=Hyundai');
+      108 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      109 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:106:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-webkit\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações" classname="full-flow.spec.ts" time="4.891">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-webkit\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [webkit] › full-flow.spec.ts:127:3 › 🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Histórico')
+    Expected: visible
+    Error: strict mode violation: locator('text=Histórico') resolved to 2 elements:
+        1) <p class="text-white">Carregando histórico...</p> aka getByText('Carregando histórico...')
+        2) <a href="/historico" class="text-slate-400 hover:text-orange-400 transition">Histórico</a> aka getByRole('link', { name: 'Histórico' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Histórico') with timeout 5000ms
+      - waiting for locator('text=Histórico')
+
+
+      136 |
+      137 |     // Verificar que histórico carregou
+    > 138 |     await expect(page.locator('text=Histórico')).toBeVisible({ timeout: 5000 });
+          |                                                  ^
+      139 |
+      140 |     // Verificar que temos cotações listadas
+      141 |     await expect(page.locator('table, [role="grid"]')).toBeVisible();
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:138:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-webkit\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel" classname="full-flow.spec.ts" time="2.761">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-webkit\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [webkit] › full-flow.spec.ts:144:3 › 🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel ─
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Usuários')
+    Expected: visible
+    Error: strict mode violation: locator('text=Usuários') resolved to 3 elements:
+        1) <div class="hidden md:flex items-center gap-6">…</div> aka getByText('Usuário LogadoUsuárioSair')
+        2) <button class="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition whitespace-nowrap bg-orange-500 text-white">…</button> aka getByRole('button', { name: 'Usuários' })
+        3) <h2 class="text-2xl font-bold text-white">…</h2> aka getByRole('heading', { name: '👥 Usuários (0)' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Usuários') with timeout 5000ms
+      - waiting for locator('text=Usuários')
+
+
+      152 |
+      153 |     // Verificar que temos abas do admin
+    > 154 |     await expect(page.locator('text=Usuários')).toBeVisible({ timeout: 5000 });
+          |                                                 ^
+      155 |     await expect(page.locator('text=Tabelas')).toBeVisible();
+      156 |   });
+      157 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:154:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-webkit\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 7️⃣ Visualizar Proposta Pública (sem login)" classname="full-flow.spec.ts" time="3.539">
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login" classname="full-flow.spec.ts" time="5.221">
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile)" classname="full-flow.spec.ts" time="8.208">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--webkit\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [webkit] › full-flow.spec.ts:183:3 › 🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('input[placeholder*="Marca"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('input[placeholder*="Marca"]') with timeout 5000ms
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      198 |
+      199 |     // Verificar que inputs estão visíveis no mobile
+    > 200 |     await expect(page.locator('input[placeholder*="Marca"]')).toBeVisible();
+          |                                                               ^
+      201 |   });
+      202 |
+      203 |   test('🔟 Validação de Erros e Tratamento', async ({ page }) => {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:200:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--webkit\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento" classname="full-flow.spec.ts" time="30.413">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-webkit\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-webkit\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [webkit] › full-flow.spec.ts:203:3 › 🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Calcular")')
+        - locator resolved to <button disabled class="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 bg-slate-700 text-slate-400 opacity-50">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      211 |
+      212 |     // Tentar calcular sem preencher dados
+    > 213 |     await page.click('button:has-text("Calcular")');
+          |                ^
+      214 |
+      215 |     // Deve aparecer mensagem de erro
+      216 |     await expect(page.locator('text=obrigatório, erro, inválido', {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:213:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-webkit\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="full-flow.spec.ts" timestamp="2026-12-16T20:38:51.002Z" hostname="Mobile Chrome" tests="10" failures="4" skipped="0" time="179.255" errors="5">
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard" classname="full-flow.spec.ts" time="6.504">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveTitle(expected) failed" type="expect.toHaveTitle">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:13:3 › 🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard 
+
+    Error: expect(page).toHaveTitle(expected) failed
+
+    Expected pattern: /LIGA/
+    Received string:  "Liga Quotation - Sistema de Cotações"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveTitle" with timeout 5000ms
+        14 × locator resolved to <html lang="pt-BR" class="scroll-smooth">…</html>
+           - unexpected value "Liga Quotation - Sistema de Cotações"
+
+
+      13 |   test('1️⃣ Login com Admin e Acessar Dashboard', async ({ page }) => {
+      14 |     // Verificar se está na página de login
+    > 15 |     await expect(page).toHaveTitle(/LIGA/);
+         |                        ^
+      16 |
+      17 |     // Preencher credenciais
+      18 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Chrome\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta)" classname="full-flow.spec.ts" time="30.772">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:32:3 › 🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      41 |
+      42 |     // Preencher dados do veículo
+    > 43 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      44 |     await page.waitForSelector('text=Hyundai');
+      45 |     await page.click('text=Hyundai');
+      46 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:43:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Chrome\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01)" classname="full-flow.spec.ts" time="30.849">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:69:3 › 🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      75 |
+      76 |     // Preencher dados P01
+    > 77 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      78 |     await page.click('text=Hyundai');
+      79 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      80 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:77:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Chrome\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta" classname="full-flow.spec.ts" time="30.808">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:98:3 › 🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      104 |
+      105 |     // Preencher dados
+    > 106 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+          |                ^
+      107 |     await page.click('text=Hyundai');
+      108 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      109 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:106:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Chrome\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações" classname="full-flow.spec.ts" time="3.059">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:127:3 › 🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Histórico')
+    Expected: visible
+    Error: strict mode violation: locator('text=Histórico') resolved to 2 elements:
+        1) <p class="text-white">Carregando histórico...</p> aka getByText('Carregando histórico...')
+        2) <a href="/historico" class="text-slate-400 hover:text-orange-400 transition">Histórico</a> aka getByRole('link', { name: 'Histórico' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Histórico') with timeout 5000ms
+      - waiting for locator('text=Histórico')
+
+
+      136 |
+      137 |     // Verificar que histórico carregou
+    > 138 |     await expect(page.locator('text=Histórico')).toBeVisible({ timeout: 5000 });
+          |                                                  ^
+      139 |
+      140 |     // Verificar que temos cotações listadas
+      141 |     await expect(page.locator('table, [role="grid"]')).toBeVisible();
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:138:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Chrome\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel" classname="full-flow.spec.ts" time="3.198">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:144:3 › 🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Usuários')
+    Expected: visible
+    Error: strict mode violation: locator('text=Usuários') resolved to 3 elements:
+        1) <div class="hidden md:flex items-center gap-6">…</div> aka getByText('Usuário LogadoUsuárioSair')
+        2) <button class="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition whitespace-nowrap bg-orange-500 text-white">…</button> aka getByRole('button', { name: 'Usuários' })
+        3) <h2 class="text-2xl font-bold text-white">…</h2> aka getByRole('heading', { name: '👥 Usuários (0)' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Usuários') with timeout 5000ms
+      - waiting for locator('text=Usuários')
+
+
+      152 |
+      153 |     // Verificar que temos abas do admin
+    > 154 |     await expect(page.locator('text=Usuários')).toBeVisible({ timeout: 5000 });
+          |                                                 ^
+      155 |     await expect(page.locator('text=Tabelas')).toBeVisible();
+      156 |   });
+      157 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:154:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Chrome\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 7️⃣ Visualizar Proposta Pública (sem login)" classname="full-flow.spec.ts" time="3.154">
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login" classname="full-flow.spec.ts" time="30.69">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:168:3 › 🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Users\gabriel.santiago\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --user-data-dir=C:\Users\GABRIE~1.SAN\AppData\Local\Temp\playwright_chromiumdev_profile-5QHcXK --remote-debugging-pipe --no-startup-window
+    <launched> pid=51340
+    [pid=51340] <gracefully close start>
+    Call log:
+      - waiting for locator('button:has-text("Sair")')
+        - locator resolved to <button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-all duration-200 text-sm flex items-center gap-2">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        50 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      174 |
+      175 |     // Clicar em logout
+    > 176 |     await page.click('button:has-text("Sair")');
+          |                ^
+      177 |
+      178 |     // Verificar redirecionamento para login
+      179 |     await page.waitForURL('**/login');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:176:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Chrome\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile)" classname="full-flow.spec.ts" time="9.265">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:183:3 › 🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('input[placeholder*="Marca"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('input[placeholder*="Marca"]') with timeout 5000ms
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      198 |
+      199 |     // Verificar que inputs estão visíveis no mobile
+    > 200 |     await expect(page.locator('input[placeholder*="Marca"]')).toBeVisible();
+          |                                                               ^
+      201 |   });
+      202 |
+      203 |   test('🔟 Validação de Erros e Tratamento', async ({ page }) => {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:200:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Chrome\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento" classname="full-flow.spec.ts" time="30.956">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Chrome\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Chrome\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Chrome] › full-flow.spec.ts:203:3 › 🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Calcular")')
+        - locator resolved to <button disabled class="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 bg-slate-700 text-slate-400 opacity-50">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      211 |
+      212 |     // Tentar calcular sem preencher dados
+    > 213 |     await page.click('button:has-text("Calcular")');
+          |                ^
+      214 |
+      215 |     // Deve aparecer mensagem de erro
+      216 |     await expect(page.locator('text=obrigatório, erro, inválido', {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:213:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Chrome\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="full-flow.spec.ts" timestamp="2026-12-16T20:38:51.002Z" hostname="Mobile Safari" tests="10" failures="4" skipped="0" time="175.399" errors="5">
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard" classname="full-flow.spec.ts" time="6.19">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveTitle(expected) failed" type="expect.toHaveTitle">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:13:3 › 🚗 LIGA Quotation - E2E Full Flow › 1️⃣ Login com Admin e Acessar Dashboard 
+
+    Error: expect(page).toHaveTitle(expected) failed
+
+    Expected pattern: /LIGA/
+    Received string:  "Liga Quotation - Sistema de Cotações"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveTitle" with timeout 5000ms
+        13 × locator resolved to <html lang="pt-BR" class="scroll-smooth">…</html>
+           - unexpected value "Liga Quotation - Sistema de Cotações"
+
+
+      13 |   test('1️⃣ Login com Admin e Acessar Dashboard', async ({ page }) => {
+      14 |     // Verificar se está na página de login
+    > 15 |     await expect(page).toHaveTitle(/LIGA/);
+         |                        ^
+      16 |
+      17 |     // Preencher credenciais
+      18 |     await page.fill('input[type="email"]', ADMIN_EMAIL);
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:15:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-c20fc-m-Admin-e-Acessar-Dashboard-Mobile-Safari\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta)" classname="full-flow.spec.ts" time="30.476">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:32:3 › 🚗 LIGA Quotation - E2E Full Flow › 2️⃣ Criar Nova Cotação P01 (Hyundai Creta) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      41 |
+      42 |     // Preencher dados do veículo
+    > 43 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      44 |     await page.waitForSelector('text=Hyundai');
+      45 |     await page.click('text=Hyundai');
+      46 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:43:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-982da--Cotação-P01-Hyundai-Creta--Mobile-Safari\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01)" classname="full-flow.spec.ts" time="30.27">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:69:3 › 🚗 LIGA Quotation - E2E Full Flow › 3️⃣ Verificar Valores dos Planos (P01) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      75 |
+      76 |     // Preencher dados P01
+    > 77 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+         |                ^
+      78 |     await page.click('text=Hyundai');
+      79 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      80 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:77:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1dc4c-car-Valores-dos-Planos-P01--Mobile-Safari\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta" classname="full-flow.spec.ts" time="30.366">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:98:3 › 🚗 LIGA Quotation - E2E Full Flow › 4️⃣ Selecionar Plano e Enviar Proposta 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      104 |
+      105 |     // Preencher dados
+    > 106 |     await page.fill('input[placeholder*="Marca"]', 'Hyundai');
+          |                ^
+      107 |     await page.click('text=Hyundai');
+      108 |     await page.fill('input[placeholder*="Modelo"]', 'Creta');
+      109 |     await page.click('text=Creta Attitude');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:106:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-f6d2e-nar-Plano-e-Enviar-Proposta-Mobile-Safari\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações" classname="full-flow.spec.ts" time="3.808">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:127:3 › 🚗 LIGA Quotation - E2E Full Flow › 5️⃣ Visualizar Histórico de Cotações 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Histórico')
+    Expected: visible
+    Error: strict mode violation: locator('text=Histórico') resolved to 2 elements:
+        1) <p class="text-white">Carregando histórico...</p> aka getByText('Carregando histórico...')
+        2) <a href="/historico" class="text-slate-400 hover:text-orange-400 transition">Histórico</a> aka getByRole('link', { name: 'Histórico' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Histórico') with timeout 5000ms
+      - waiting for locator('text=Histórico')
+
+
+      136 |
+      137 |     // Verificar que histórico carregou
+    > 138 |     await expect(page.locator('text=Histórico')).toBeVisible({ timeout: 5000 });
+          |                                                  ^
+      139 |
+      140 |     // Verificar que temos cotações listadas
+      141 |     await expect(page.locator('table, [role="grid"]')).toBeVisible();
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:138:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-badcf-lizar-Histórico-de-Cotações-Mobile-Safari\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel" classname="full-flow.spec.ts" time="2.603">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:144:3 › 🚗 LIGA Quotation - E2E Full Flow › 6️⃣ Acessar Admin Panel 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text=Usuários')
+    Expected: visible
+    Error: strict mode violation: locator('text=Usuários') resolved to 3 elements:
+        1) <div class="hidden md:flex items-center gap-6">…</div> aka getByText('Usuário LogadoUsuárioSair')
+        2) <button class="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition whitespace-nowrap bg-orange-500 text-white">…</button> aka getByRole('button', { name: 'Usuários' })
+        3) <h2 class="text-2xl font-bold text-white">…</h2> aka getByRole('heading', { name: '👥 Usuários (0)' })
+
+    Call log:
+      - Expect "toBeVisible" locator('text=Usuários') with timeout 5000ms
+      - waiting for locator('text=Usuários')
+
+
+      152 |
+      153 |     // Verificar que temos abas do admin
+    > 154 |     await expect(page.locator('text=Usuários')).toBeVisible({ timeout: 5000 });
+          |                                                 ^
+      155 |     await expect(page.locator('text=Tabelas')).toBeVisible();
+      156 |   });
+      157 |
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:154:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-63aeb-low-6️⃣-Acessar-Admin-Panel-Mobile-Safari\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 7️⃣ Visualizar Proposta Pública (sem login)" classname="full-flow.spec.ts" time="2.835">
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login" classname="full-flow.spec.ts" time="30.348">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:168:3 › 🚗 LIGA Quotation - E2E Full Flow › 8️⃣ Logout e Voltar para Login 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Sair")')
+        - locator resolved to <button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-all duration-200 text-sm flex items-center gap-2">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        46 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      174 |
+      175 |     // Clicar em logout
+    > 176 |     await page.click('button:has-text("Sair")');
+          |                ^
+      177 |
+      178 |     // Verificar redirecionamento para login
+      179 |     await page.waitForURL('**/login');
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:176:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-b946a--Logout-e-Voltar-para-Login-Mobile-Safari\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile)" classname="full-flow.spec.ts" time="8.245">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:183:3 › 🚗 LIGA Quotation - E2E Full Flow › 9️⃣ Testar Responsividade (Mobile) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('input[placeholder*="Marca"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('input[placeholder*="Marca"]') with timeout 5000ms
+      - waiting for locator('input[placeholder*="Marca"]')
+
+
+      198 |
+      199 |     // Verificar que inputs estão visíveis no mobile
+    > 200 |     await expect(page.locator('input[placeholder*="Marca"]')).toBeVisible();
+          |                                                               ^
+      201 |   });
+      202 |
+      203 |   test('🔟 Validação de Erros e Tratamento', async ({ page }) => {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:200:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1c12d-star-Responsividade-Mobile--Mobile-Safari\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento" classname="full-flow.spec.ts" time="30.258">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Safari\test-failed-1.png]]
+
+[[ATTACHMENT|full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Safari\error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [Mobile Safari] › full-flow.spec.ts:203:3 › 🚗 LIGA Quotation - E2E Full Flow › 🔟 Validação de Erros e Tratamento 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('button:has-text("Calcular")')
+        - locator resolved to <button disabled class="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 bg-slate-700 text-slate-400 opacity-50">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is not enabled
+      - retrying click action
+        - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      211 |
+      212 |     // Tentar calcular sem preencher dados
+    > 213 |     await page.click('button:has-text("Calcular")');
+          |                ^
+      214 |
+      215 |     // Deve aparecer mensagem de erro
+      216 |     await expect(page.locator('text=obrigatório, erro, inválido', {
+        at C:\Users\gabriel.santiago\Desktop\liga-quotation\e2e\full-flow.spec.ts:213:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Safari\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\full-flow-🚗-LIGA-Quotatio-1ffef-dação-de-Erros-e-Tratamento-Mobile-Safari\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

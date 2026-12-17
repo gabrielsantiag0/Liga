@@ -1,6 +1,6 @@
 'use client';
 
-import { Edit2 } from 'lucide-react';
+import { Edit2, Trash2 } from 'lucide-react';
 
 interface Usuario {
   id: string;
@@ -15,6 +15,7 @@ interface UsuariosTableProps {
   currentUserEmail?: string;
   onEditRole: (user: Usuario) => void;
   onResetPassword: (user: Usuario) => void;
+  onDelete: (user: Usuario) => void;
 }
 
 export default function UsuariosTable({
@@ -23,6 +24,7 @@ export default function UsuariosTable({
   currentUserEmail,
   onEditRole,
   onResetPassword,
+  onDelete,
 }: UsuariosTableProps) {
   if (loading) return <p className="text-slate-400">Carregando...</p>;
   if (usuarios.length === 0) return <p className="text-slate-400">Nenhum usuário encontrado</p>;
@@ -72,6 +74,17 @@ export default function UsuariosTable({
                     className="px-3 py-1 bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 font-medium rounded text-xs transition"
                   >
                     Senha
+                  </button>
+                  <button
+                    onClick={() => onDelete(user)}
+                    disabled={user.email === currentUserEmail}
+                    className={`px-3 py-1 font-medium rounded text-xs transition ${
+                      user.email === currentUserEmail
+                        ? 'bg-slate-700 text-slate-500 cursor-not-allowed'
+                        : 'bg-red-500/20 hover:bg-red-500/30 text-red-300'
+                    }`}
+                  >
+                    <Trash2 size={14} className="inline mr-1" /> Deletar
                   </button>
                 </div>
               </td>

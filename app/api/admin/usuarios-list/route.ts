@@ -15,7 +15,7 @@ export async function GET() {
     // Buscar usuários da tabela usuarios com seus roles (perfil)
     const { data, error } = await supabase
       .from('usuarios')
-      .select('id, email, perfil, created_at');
+      .select('id, email, perfil, created_at, ativo');
 
     if (error) {
       console.error('[ADMIN API] Erro ao buscar usuários:', error);
@@ -32,6 +32,7 @@ export async function GET() {
         email: user.email,
         created_at: user.created_at,
         role: user.perfil || 'vendedor',
+        ativo: user.ativo !== false,
         confirmed: true,
       })) || [],
     });
