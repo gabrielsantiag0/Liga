@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
 
     // Filtro por role
     if (userRole === 'vendedor') {
-      query = query.eq('usuario_id', user.id);
+      query = query.eq('usuario', user.id);
     }
 
     const { data: cotacoes, error } = await query
