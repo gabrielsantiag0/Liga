@@ -617,6 +617,15 @@ export default function DashboardPage() {
                   </button>
                 </>
               )}
+              {profile === 'gerente' && (
+                <button
+                  onClick={() => router.push('/dashboard-gerente')}
+                  className="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 hover:from-cyan-700 hover:to-cyan-800 text-white font-semibold py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 border border-cyan-500"
+                >
+                  <Users className="w-5 h-5" />
+                  Dashboard Minha Equipe
+                </button>
+              )}
               {canViewAction('configuracoes') && (
                 <button
                   onClick={() => router.push('/admin')}
@@ -669,15 +678,39 @@ export default function DashboardPage() {
                     }
                   };
 
+                  const getRespostaColor = (resposta: string) => {
+                    switch(resposta) {
+                      case 'aceita': return 'bg-green-500/20 text-green-300';
+                      case 'rejeitada': return 'bg-red-500/20 text-red-300';
+                      default: return 'bg-yellow-500/20 text-yellow-300';
+                    }
+                  };
+
+                  const getRespostaLabel = (resposta: string) => {
+                    switch(resposta) {
+                      case 'aceita': return '✅ Aceita';
+                      case 'rejeitada': return '❌ Rejeitada';
+                      default: return '⏳ Aguardando';
+                    }
+                  };
+
                   return (
-                    <div key={idx} className="flex items-center justify-between p-4 bg-slate-700/50 rounded-lg border border-slate-600 hover:border-orange-500/50 transition">
-                      <div className="flex-1">
-                        <p className="font-semibold text-white">{cot.entrada?.marca} {cot.entrada?.modelo}</p>
-                        <p className="text-sm text-slate-400">{new Date(cot.data_calculo).toLocaleDateString('pt-BR')}</p>
+                    <div key={idx} className="p-4 bg-slate-700/50 rounded-lg border border-slate-600 hover:border-orange-500/50 transition">
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex-1">
+                          <p className="font-semibold text-white text-lg">{cot.entrada?.marca} {cot.entrada?.modelo}</p>
+                          <p className="text-xs text-slate-400 mt-0.5">🚗 {cot.entrada?.ano_modelo} | R$ {(cot.entrada?.valor_fipe_centavos / 100).toLocaleString('pt-BR')}</p>
+                        </div>
+                        <span className={`px-2 py-1 rounded text-xs font-semibold border ${getRespostaColor(cot.resposta_cliente || 'pendente')}`}>
+                          {getRespostaLabel(cot.resposta_cliente || 'pendente')}
+                        </span>
                       </div>
-                      <span className={`px-3 py-1 rounded-full text-sm font-semibold border ${getStatusColor(negStatus)}`}>
-                        {getStatusLabel(negStatus)}
-                      </span>
+                      <div className="text-xs text-slate-400 space-y-0.5 border-t border-slate-600 pt-2 mt-2">
+                        <p>👤 Vendedor: <span className="text-slate-300">{cot.vendedor_nome || 'Lead Externo'}</span></p>
+                        <p>👥 Cliente: <span className="text-slate-300">{cot.cliente_nome || 'Cliente'}</span></p>
+                        <p>📧 Email: <span className="text-slate-300">{cot.cliente_email || 'não informado'}</span></p>
+                        <p>📅 Data: <span className="text-slate-300">{new Date(cot.data_criacao).toLocaleDateString('pt-BR')}</span></p>
+                      </div>
                     </div>
                   );
                 })}
