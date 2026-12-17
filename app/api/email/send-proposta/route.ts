@@ -5,6 +5,7 @@ import { Resend } from 'resend';
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const resendKey = process.env.RESEND_API_KEY;
+const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 const resend = resendKey ? new Resend(resendKey) : null;
@@ -281,7 +282,7 @@ export async function POST(request: NextRequest) {
     if (resend && resendKey) {
       try {
         const result = await resend.emails.send({
-          from: 'onboarding@resend.dev',
+          from: fromEmail,
           to: email_destinatario,
           subject: `🚗 Sua Proposta de Seguro Veicular - Número ${proposta.numero}`,
           html: htmlContent,

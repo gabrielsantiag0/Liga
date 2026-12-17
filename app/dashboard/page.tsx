@@ -204,20 +204,19 @@ export default function DashboardPage() {
 
   const fetchStats = async () => {
     try {
-      // Buscar negociações com filtro por role
-      let query = supabase
-        .from('negociacoes')
-        .select('*')
-        .order('data_criacao', { ascending: false });
+      // Buscar negociações via API (usa service role)
+      const { data: session } = await supabase.auth.getSession();
+      const token = session?.session?.access_token;
 
-      // Filtros por role
-      if (profile === 'vendedor') {
-        // Vendedor vê apenas suas próprias
-        query = query.eq('vendedor_id', authUser?.id);
-      }
-      // Admin e Gerente veem tudo (sem filtro)
+      const res = await fetch('/api/negociacoes/list', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
 
-      const { data: negociacoes, error } = await query;
+      const result = await res.json();
+      const negociacoes = result.negociacoes;
+      const error = result.success === false ? result.error : null;
 
       if (error) {
         console.error('[DASHBOARD] Erro ao buscar negociações:', error);
