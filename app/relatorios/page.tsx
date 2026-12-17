@@ -14,6 +14,7 @@ import {
 
 interface CotacaoData {
   id: string;
+  numero: number;
   entrada: any;
   resultado: any;
   data_calculo: string;
@@ -217,7 +218,7 @@ export default function RelatoriosPage() {
             <h3 className="text-lg font-semibold text-white mb-6">Distribuição por Status</h3>
             <ResponsiveContainer width="100%" height={300}>
               <PieChart>
-                <Pie data={statusData} cx="50%" cy="50%" labelLine={false} label={({ name, value, percent }) => `${name}: ${value} (${(percent * 100).toFixed(0)}%)`} outerRadius={100} fill="#8884d8" dataKey="value">
+                <Pie data={statusData} cx="50%" cy="50%" labelLine={false} label={({ name, value, percent }) => `${name}: ${value} (${((percent || 0) * 100).toFixed(0)}%)`} outerRadius={100} fill="#8884d8" dataKey="value">
                   {statusData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.fill} />
                   ))}
@@ -279,7 +280,7 @@ export default function RelatoriosPage() {
                   cx="50%"
                   cy="50%"
                   labelLine={false}
-                  label={({ plano, count, percent }) => `${plano}: ${count} (${(percent * 100).toFixed(0)}%)`}
+                  label={({ plano, count, percent }: any) => `${plano || 'N/A'}: ${count || 0} (${((percent || 0) * 100).toFixed(0)}%)`}
                   outerRadius={100}
                   fill="#8884d8"
                   dataKey="count"

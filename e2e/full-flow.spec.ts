@@ -213,8 +213,6 @@ test.describe('🚗 LIGA Quotation - E2E Full Flow', () => {
     await page.click('button:has-text("Calcular")');
 
     // Deve aparecer mensagem de erro
-    await expect(page.locator('text=obrigatório, erro, inválido', {
-      exact: false
-    })).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('text=obrigatório, erro, inválido')).toBeVisible({ timeout: 5000 });
   });
 });

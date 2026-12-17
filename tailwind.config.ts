@@ -20,7 +20,7 @@ const config: Config = {
   ],
   corePlugins: {
     colorOpacity: false,
-  },
+  } as any,
   theme: {
     extend: {
       fontFamily: {

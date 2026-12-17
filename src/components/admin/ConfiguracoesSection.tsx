@@ -48,7 +48,7 @@ const tooltips = {
   limiteValorFipe: 'Valor máximo de FIPE para cotação automática',
 };
 
-export default function ConfiguracoesSection({ onSalvar }: ConfiguracoesSectionProps) {
+export default function ConfiguracoesSection({ taxa_participacao, adesao_padrao, validade_dias, onTaxaChange, onAdesaoChange, onValidadeChange, onSave }: ConfiguracoesSectionProps) {
   const [config, setConfig] = useState<Configuracao>(configDefault);
   const [changed, setChanged] = useState(false);
   const [showSimular, setShowSimular] = useState(false);

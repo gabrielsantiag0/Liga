@@ -850,7 +850,10 @@ export default function DashboardPage() {
                       acc.set(marca, (acc.get(marca) || 0) + 1);
                       return acc;
                     }, new Map())
-                  ).sort((a: any, b: any) => b[1] - a[1]).slice(0, 5).map(([marca, count]: [string, number]) => ({ marca, count }))} layout="vertical">
+                  ).sort((a: any, b: any) => (b as any)[1] - (a as any)[1]).slice(0, 5).map((item: any) => {
+                    const [marca, count] = item as [string, number];
+                    return { marca, count };
+                  })} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis type="number" stroke="#94a3b8" />
                   <YAxis dataKey="marca" type="category" stroke="#94a3b8" width={100} />

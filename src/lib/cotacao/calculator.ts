@@ -110,7 +110,7 @@ export async function calculateQuote(input: QuoteInput): Promise<QuoteOutput> {
     console.log('[CALCULATOR] ✅ R16: Cupom validado');
 
     // R18: Validate adicionais
-    const adicionaisValidos = input.adicionais ? validarAdicionais(input.adicionais) : { validos: [], invalidos: [] };
+    const adicionaisValidos = input.adicionais ? validarAdicionais(input.adicionais as any) : { validos: [], invalidos: [] };
     const valorAdicionais = calcularValorAdicionais(adicionaisValidos.validos);
     console.log('[CALCULATOR] ✅ R18: Adicionais validados:', adicionaisValidos.validos.length);
 

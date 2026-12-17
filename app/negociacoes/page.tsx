@@ -46,7 +46,7 @@ export default function NegociacoesPage() {
 
   const carregarNegociacoes = async () => {
     try {
-      const role = authUser?.user_metadata?.role;
+      const role = (authUser as any)?.user_metadata?.role;
       console.log('[NEGOCIACOES PAGE] Carregando negociações. Role:', role, 'ID:', authUser?.id);
 
       let query = supabase.from('negociacoes').select('*');
@@ -78,7 +78,7 @@ export default function NegociacoesPage() {
     negociacoesFiltr = negociacoesFiltr.filter(n => n.etapa === filterEtapa);
   }
 
-  if (filterVendedor && authUser?.user_metadata?.role !== 'vendedor') {
+  if (filterVendedor && (authUser as any)?.user_metadata?.role !== 'vendedor') {
     negociacoesFiltr = negociacoesFiltr.filter(n =>
       filterVendedor === 'leads' ? !n.vendedor_id : n.vendedor_id === filterVendedor
     );
@@ -241,7 +241,7 @@ export default function NegociacoesPage() {
           </div>
 
           {/* Filtro por Vendedor (apenas para gerente/admin) */}
-          {(authUser?.user_metadata?.role === 'gerente' || authUser?.user_metadata?.role === 'admin') && (
+          {(((authUser as any)?.user_metadata?.role === 'gerente' || (authUser as any)?.user_metadata?.role === 'admin')) && (
             <div>
               <label className="text-white font-semibold text-sm mb-2 block">👤 Filtrar por Vendedor</label>
               <select

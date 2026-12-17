@@ -30,7 +30,7 @@ interface ProposalData {
 }
 
 export default function ProposalPage({ params }: any) {
-  const { uuid } = use(params);
+  const { uuid } = use(params) as any;
   const [proposal, setProposal] = useState<ProposalData | null>(null);
   const [loading, setLoading] = useState(true);
   const [respondendo, setRespondendo] = useState(false);
@@ -129,7 +129,7 @@ export default function ProposalPage({ params }: any) {
   }
 
   // Se for cotação FORA DA TABELA, renderizar página especial
-  if (proposal?.resultado?.status === 'fora_da_tabela') {
+  if ((proposal?.resultado as any)?.status === 'fora_da_tabela') {
     return (
       <div className="min-h-screen bg-gradient-to-br from-amber-300 via-orange-300 to-orange-200">
         <div className="max-w-2xl mx-auto px-4 py-12">

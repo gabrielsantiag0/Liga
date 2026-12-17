@@ -23,7 +23,7 @@ interface ModalResetarSenhaProps {
   };
 }
 
-export default function ModalResetarSenha({ isOpen, onClose, onResetar }: ModalResetarSenhaProps) {
+export default function ModalResetarSenha({ isOpen, onClose, password = '', confirmPassword = '', showPassword = false, onPasswordChange, onConfirmChange, onShowPassword, onConfirm }: ModalResetarSenhaProps) {
   const [senha, setSenha] = useState('');
   const [confirmar, setConfirmar] = useState('');
   const [showSenha, setShowSenha] = useState(false);
