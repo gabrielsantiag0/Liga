@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
+import { fetchWithAuth } from '@/lib/api/client';
 import { useRequireAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
 import {
