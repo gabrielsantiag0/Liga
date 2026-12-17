@@ -10,7 +10,10 @@ export async function GET(request: NextRequest) {
 
     if (!token) {
       console.error('[API/COTACOES/LIST] Token não encontrado');
-      return NextResponse.json({ success: false, cotacoes: [] }, { status: 401 });
+      return NextResponse.json(
+        { success: false, cotacoes: [], error: 'Token de autenticação ausente' },
+        { status: 401 }
+      );
     }
 
     // Usar anon key com token para respeitar RLS
@@ -25,7 +28,10 @@ export async function GET(request: NextRequest) {
 
     if (!user) {
       console.error('[API/COTACOES/LIST] Usuário não autenticado');
-      return NextResponse.json({ success: false, cotacoes: [] }, { status: 401 });
+      return NextResponse.json(
+        { success: false, cotacoes: [], error: 'Sessão inválida ou expirada' },
+        { status: 401 }
+      );
     }
 
     // Obter role do usuário
@@ -52,13 +58,17 @@ export async function GET(request: NextRequest) {
 
     if (error) {
       console.error('[API/COTACOES/LIST] Erro ao buscar:', error);
-      return NextResponse.json({ success: false, cotacoes: [] }, { status: 500 });
+      return NextResponse.json(
+        { success: false, cotacoes: [], error: error.message },
+        { status: 500 }
+      );
     }
 
     console.log(`[API/COTACOES/LIST] ✅ ${cotacoes?.length || 0} cotações encontradas para ${user.id}`);
     return NextResponse.json({ success: true, cotacoes: cotacoes || [] });
   } catch (err) {
     console.error('[API/COTACOES/LIST] Erro:', err);
-    return NextResponse.json({ success: false }, { status: 500 });
+    const msg = err instanceof Error ? err.message : 'Erro inesperado no servidor';
+    return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }

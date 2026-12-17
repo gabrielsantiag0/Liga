@@ -30,6 +30,7 @@ export default function HistoricoPage() {
   const [cotacoes, setCotacoes] = useState<Cotacao[]>([]);
   const [filteredCotacoes, setFilteredCotacoes] = useState<Cotacao[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [user, setUser] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
@@ -67,12 +68,18 @@ export default function HistoricoPage() {
         const res = await fetchWithAuth('/api/cotacoes/list');
         const apiData = await res.json();
 
-        if (apiData.success) {
-          setCotacoes(apiData.cotacoes || []);
-          setTotalItems(apiData.cotacoes?.length || 0);
+        if (!res.ok || !apiData.success) {
+          throw new Error(
+            apiData.error || `Falha ao carregar cotações (HTTP ${res.status})`
+          );
         }
+
+        setCotacoes(apiData.cotacoes || []);
+        setTotalItems(apiData.cotacoes?.length || 0);
       } catch (err) {
         console.error('[HISTORICO] ❌ Erro:', err);
+        setLoadError(err instanceof Error ? err.message : 'Erro desconhecido');
+        toast.error('Não foi possível carregar o histórico');
       } finally {
         setLoading(false);
       }
@@ -381,7 +388,14 @@ export default function HistoricoPage() {
         </div>
 
         {/* Lista de Cotações */}
-        {paginatedCotacoes.length === 0 ? (
+        {loadError ? (
+          <div className="text-center py-12 bg-red-900/20 rounded-xl border border-red-700/50">
+            <p className="text-red-300 text-lg font-semibold mb-2">
+              Erro ao carregar o histórico
+            </p>
+            <p className="text-red-400/80 text-sm">{loadError}</p>
+          </div>
+        ) : paginatedCotacoes.length === 0 ? (
           <div className="text-center py-12 bg-slate-800/50 rounded-xl border border-slate-700">
             <p className="text-slate-400 text-lg">
               {showArchived ? 'Nenhuma cotação arquivada' : 'Nenhuma cotação ativa'}
