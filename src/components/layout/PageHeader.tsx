@@ -183,7 +183,7 @@ export default function PageHeader({ title, userEmail, userRole }: PageHeaderPro
                 }}
                 className="w-full px-4 py-3 text-left text-slate-700 hover:bg-slate-100 rounded-lg transition flex items-center gap-3 font-medium"
               >
-                <Home size={18} />
+                <HomeIcon size={18} />
                 Dashboard
               </button>
               <button

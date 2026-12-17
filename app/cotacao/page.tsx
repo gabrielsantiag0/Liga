@@ -40,6 +40,8 @@ export default function CotacaoPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [lastCotacaoNumero, setLastCotacaoNumero] = useState<number | null>(null);
+  const [showPostSaveModal, setShowPostSaveModal] = useState(false);
+  const [lastSavedData, setLastSavedData] = useState<any>(null);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -99,21 +101,57 @@ export default function CotacaoPage() {
       const data = await response.json();
       console.log('[SAVE] Resposta:', data);
 
-      if (data.success && data.cotacao?.numero) {
-        console.log('[EMAIL MODAL] Abrindo com #', data.cotacao.numero);
-        setLastCotacaoNumero(data.cotacao.numero);
-        setShowEmailModal(true);
+      if (data.success) {
+        setLastSavedData(data.cotacao);
+        setShowPostSaveModal(true);
         toast.success('Cotação salva com sucesso!');
       } else {
-        console.log('[SAVE] Sem número retornado');
-        toast.success(`Cotação com plano ${selectedPlano} salva com sucesso!`);
-        setTimeout(() => {
-          handleResetForm();
-        }, 500);
+        toast.error('Erro ao salvar cotação');
       }
     } catch (err) {
       console.error('❌ Erro ao salvar:', err);
       toast.error('Erro ao salvar cotação');
+    }
+  };
+
+  const handleSaveOutOfTable = async () => {
+    if (!result || !formData) return;
+
+    try {
+      const response = await fetch('/api/cotacoes/save-out-of-table', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: user?.id,
+          entrada: {
+            marca: formData.marca,
+            modelo: formData.modelo,
+            ano_modelo: formData.ano_modelo,
+            uf: formData.uf,
+            valor_fipe_centavos: formData.valor_fipe_centavos,
+            tipo: 'carro',
+          },
+          resultado: {
+            status: 'fora_da_tabela',
+            motivo: result?.motivo || 'nao_coberto',
+            regional: result?.regional || 'unknown',
+          },
+        }),
+      });
+
+      const data = await response.json();
+      console.log('[SAVE-OUT-OF-TABLE] Resposta:', data);
+
+      if (data.success) {
+        setLastSavedData({ numero: data.numero, id: data.numero });
+        setShowPostSaveModal(true);
+        toast.success('Solicitação salva com sucesso!');
+      } else {
+        toast.error('Erro ao salvar solicitação');
+      }
+    } catch (err) {
+      console.error('❌ Erro ao salvar:', err);
+      toast.error('Erro ao salvar solicitação');
     }
   };
 
@@ -171,7 +209,7 @@ Valor FIPE: R$ ${(formData.valor_fipe_centavos / 100).toLocaleString('pt-BR')}
               user={user}
               selectedPlano={selectedPlano}
               onPlanoSelect={setSelectedPlano}
-              onSave={handleSavePlano}
+              onSave={result?.status === 'ok' ? handleSavePlano : handleSaveOutOfTable}
               onContato={handleContatoVendedor}
               onSuccess={handleResetForm}
               loading={submitting}
@@ -180,7 +218,90 @@ Valor FIPE: R$ ${(formData.valor_fipe_centavos / 100).toLocaleString('pt-BR')}
         </div>
       </div>
 
-      {/* Modal de Envio de Email */}
+      {/* Modal Pós-Save: Enviar Email? */}
+      {showPostSaveModal && lastSavedData && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4 border border-slate-700">
+            <h3 className="text-xl font-bold text-white mb-4">Deseja enviar email?</h3>
+
+            <div className="bg-slate-700/50 rounded-lg p-3 mb-6 border border-slate-600">
+              <p className="text-sm text-slate-300 mb-2">📧 Email:</p>
+              <p className="text-white font-medium">{formData?.cliente_email}</p>
+            </div>
+
+            <p className="text-slate-300 mb-6">
+              {result?.status === 'ok'
+                ? '✉️ Enviar proposta para este cliente?'
+                : '✉️ Notificar cliente que a solicitação foi feita?'}
+            </p>
+            <p className="text-xs text-slate-400">
+              {result?.status === 'ok'
+                ? '(Proposta com detalhes dos planos)'
+                : '(Cliente receberá confirmação da solicitação)'}
+            </p>
+
+            <div className="flex gap-3">
+              <button
+                onClick={() => {
+                  setShowPostSaveModal(false);
+                  handleResetForm();
+                }}
+                className="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition font-medium"
+              >
+                Não, depois
+              </button>
+              <button
+                onClick={async () => {
+                  const isFora = result?.status !== 'ok';
+                  const tipo = isFora ? 'fora' : 'coberta';
+
+                  try {
+                    if (tipo === 'fora') {
+                      // Para fora da tabela: enviar notificação ao CLIENTE
+                      const emailRes = await fetch('/api/email/send-proposta', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          proposta_id: lastSavedData.numero,
+                          email_destinatario: formData.cliente_email,
+                          tipo_email: 'out-of-table-notification',
+                        }),
+                      });
+                      const emailData = await emailRes.json();
+                      if (!emailData.success) throw new Error(emailData.error);
+                      toast.success('✅ Notificação enviada ao cliente!');
+                    } else {
+                      // Para coberto: enviar proposta ao cliente
+                      const emailRes = await fetch('/api/email/send-proposta', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          proposta_id: lastSavedData.numero,
+                          email_destinatario: formData.cliente_email,
+                        }),
+                      });
+                      const emailData = await emailRes.json();
+                      if (!emailData.success) throw new Error(emailData.error);
+                      toast.success('✅ Proposta enviada ao cliente!');
+                    }
+                  } catch (err) {
+                    console.error('❌ Erro:', err);
+                    toast.error('Erro ao enviar email');
+                  }
+
+                  setShowPostSaveModal(false);
+                  handleResetForm();
+                }}
+                className="flex-1 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg transition font-medium"
+              >
+                ✉️ Enviar Email
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Envio de Email (legado) */}
       {lastCotacaoNumero && (
         <EnviarPropostaModal
           isOpen={showEmailModal}

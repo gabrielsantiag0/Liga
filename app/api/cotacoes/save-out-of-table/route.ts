@@ -6,13 +6,16 @@ export async function POST(request: NextRequest) {
 
     console.log('[SAVE-OUT-OF-TABLE] Salvando cotação...');
 
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+
     // 1. Buscar próximo número via REST API
     const getLastRes = await fetch(
-      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/cotacoes?select=numero&order=numero.desc&limit=1`,
+      `${supabaseUrl}/rest/v1/cotacoes?select=numero&order=numero.desc&limit=1`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+          Authorization: `Bearer ${serviceKey}`,
+          apikey: serviceKey,
         },
       }
     );
@@ -22,12 +25,12 @@ export async function POST(request: NextRequest) {
 
     // 2. Inserir nova cotação
     const insertRes = await fetch(
-      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/cotacoes`,
+      `${supabaseUrl}/rest/v1/cotacoes`,
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+          Authorization: `Bearer ${serviceKey}`,
+          apikey: serviceKey,
           'Content-Type': 'application/json',
           Prefer: 'return=representation',
         },
@@ -51,6 +54,35 @@ export async function POST(request: NextRequest) {
     }
 
     console.log('[SAVE-OUT-OF-TABLE] ✅ Cotação #' + nextNumber + ' salva!');
+
+    // Criar negociação automaticamente
+    const negInsertRes = await fetch(
+      `${supabaseUrl}/rest/v1/negociacoes`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${serviceKey}`,
+          apikey: serviceKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cotacao_id: null, // Será vinculado depois se necessário
+          vendedor_id: body.user_id || null,
+          cliente_nome: 'Cliente',
+          cliente_email: body.cliente_email || 'nao-informado@example.com',
+          cliente_celular: body.cliente_celular || '',
+          veiculo_marca: body.entrada?.marca || body.veiculo_marca || '',
+          veiculo_modelo: body.entrada?.modelo || body.veiculo_modelo || '',
+          veiculo_uf: body.entrada?.uf || body.veiculo_uf || '',
+          etapa: 'novo_lead',
+        }),
+      }
+    );
+
+    if (!negInsertRes.ok) {
+      console.warn('[SAVE-OUT-OF-TABLE] ⚠️ Erro ao criar negociação:', await negInsertRes.text());
+      // Não retorna erro pois a cotação foi salva
+    }
 
     return NextResponse.json({
       success: true,

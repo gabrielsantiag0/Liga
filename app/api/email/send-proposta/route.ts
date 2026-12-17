@@ -229,7 +229,7 @@ export async function POST(request: NextRequest) {
 
               <div class="cta-box">
                 <p><strong style="color: #1a1a1a;">Clique no botão abaixo para visualizar sua proposta completa:</strong></p>
-                <a href="http://localhost:3000/proposta/${proposta.numero}" class="cta-button">
+                <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/proposta/${proposta.id}" class="cta-button">
                   📄 Ver Proposta Completa
                 </a>
               </div>
@@ -253,23 +253,47 @@ export async function POST(request: NextRequest) {
 
     console.log('[EMAIL] Email preparado para:', email_destinatario);
 
+    // Atualizar negociação: marcar como "em_negociacao" e registrar data de envio
+    console.log('[EMAIL] 📝 Tentando atualizar negociação. Cotacao ID:', proposta.id);
+
+    const { data: updateResult, error: updateError } = await supabase
+      .from('negociacoes')
+      .update({
+        etapa: 'em_negociacao',
+        data_proposta_enviada: new Date().toISOString(),
+      })
+      .eq('cotacao_id', proposta.id)
+      .select();
+
+    console.log('[EMAIL] 🔍 Resultado do update:', {
+      data: updateResult,
+      error: updateError,
+      cotacao_id: proposta.id
+    });
+
+    if (updateError) {
+      console.warn('[EMAIL] ⚠️ Aviso ao atualizar negociação:', updateError);
+    } else {
+      console.log('[EMAIL] ✅ Negociação atualizada para "em_negociacao"', updateResult);
+    }
+
     // Enviar com Resend se a chave estiver configurada
-    if (resend) {
+    if (resend && resendKey) {
       try {
         const result = await resend.emails.send({
-          from: 'noreply@resend.dev',
+          from: 'onboarding@resend.dev',
           to: email_destinatario,
           subject: `🚗 Sua Proposta de Seguro Veicular - Número ${proposta.numero}`,
           html: htmlContent,
         });
 
-        console.log('[EMAIL] ✅ Email enviado via Resend:', result.id);
+        console.log('[EMAIL] ✅ Email enviado via Resend:', result?.id || 'enviado');
 
         return NextResponse.json({
           success: true,
           message: 'Proposta enviada com sucesso!',
           email: email_destinatario,
-          messageId: result.id,
+          messageId: result?.id,
         });
       } catch (resendError: any) {
         console.error('[EMAIL] ❌ Erro Resend:', resendError);

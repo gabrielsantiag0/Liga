@@ -44,6 +44,7 @@ export default function HistoricoPage() {
   const [filterModelo, setFilterModelo] = useState('');
   const [filterDataDe, setFilterDataDe] = useState('');
   const [filterDataAte, setFilterDataAte] = useState('');
+  const [filterStatus, setFilterStatus] = useState('');
 
   const router = useRouter();
 
@@ -120,6 +121,15 @@ export default function HistoricoPage() {
       );
     }
 
+    // Filtrar por status
+    if (filterStatus) {
+      filtered = filtered.filter(c => {
+        if (filterStatus === 'ok') return c.resultado?.status === 'ok';
+        if (filterStatus === 'fora') return c.resultado?.status !== 'ok';
+        return true;
+      });
+    }
+
     setFilteredCotacoes(filtered);
     setCurrentPage(1);
   }, [
@@ -129,6 +139,7 @@ export default function HistoricoPage() {
     filterModelo,
     filterDataDe,
     filterDataAte,
+    filterStatus,
   ]);
 
   const handleSelectAll = () => {
@@ -193,9 +204,10 @@ export default function HistoricoPage() {
     setFilterModelo('');
     setFilterDataDe('');
     setFilterDataAte('');
+    setFilterStatus('');
   };
 
-  const hasFilters = filterMarca || filterModelo || filterDataDe || filterDataAte;
+  const hasFilters = filterMarca || filterModelo || filterDataDe || filterDataAte || filterStatus;
 
   // Extrair marcas e modelos únicos das cotações
   const marcasDisponiveis = Array.from(
@@ -284,7 +296,7 @@ export default function HistoricoPage() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
               <select
                 value={filterMarca}
                 onChange={(e) => setFilterMarca(e.target.value)}
@@ -318,6 +330,18 @@ export default function HistoricoPage() {
                 onChange={(e) => setFilterDataAte(e.target.value)}
                 className="px-4 py-2 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-orange-400 outline-none"
               />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <select
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+                className="px-4 py-2 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-orange-400 outline-none cursor-pointer"
+              >
+                <option value="">Todos os status</option>
+                <option value="ok">✅ Coberto</option>
+                <option value="fora">❌ Fora</option>
+              </select>
             </div>
           </div>
 

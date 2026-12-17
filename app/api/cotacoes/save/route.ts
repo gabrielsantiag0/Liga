@@ -58,7 +58,30 @@ export async function POST(request: Request) {
       return Response.json({ error: error.message }, { status: 500 });
     }
 
-    console.log('[API/COTACOES] ✅ Cotação salva! ID:', data?.[0]?.id);
+    const cotacaoId = data?.[0]?.id;
+    console.log('[API/COTACOES] ✅ Cotação salva! ID:', cotacaoId);
+
+    // Criar negociação automaticamente
+    const { error: negError } = await supabase
+      .from('negociacoes')
+      .insert([
+        {
+          cotacao_id: cotacaoId,
+          vendedor_id: body.user_id,
+          cliente_nome: 'Cliente',
+          cliente_email: 'nao-informado@example.com',
+          cliente_celular: '',
+          veiculo_marca: body.marca,
+          veiculo_modelo: body.modelo,
+          veiculo_uf: body.uf,
+          etapa: 'novo_lead',
+        },
+      ]);
+
+    if (negError) {
+      console.error('[API/COTACOES] ⚠️ Erro ao criar negociação:', negError);
+      // Não retorna erro pois a cotação foi salva
+    }
 
     return Response.json({
       success: true,

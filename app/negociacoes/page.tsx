@@ -1,0 +1,275 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase/client';
+import { useRequireAuth } from '@/hooks/useAuth';
+import PageHeader from '@/components/layout/PageHeader';
+import { Filter, ChevronLeft, Home, CheckCircle2, XCircle, Clock } from 'lucide-react';
+
+interface Negociacao {
+  id: string;
+  numero: number;
+  cliente_nome: string;
+  cliente_email: string;
+  veiculo_marca: string;
+  veiculo_modelo: string;
+  etapa: string;
+  status_cobertura: string;
+  resposta_cliente: string | null;
+  plano_aceito: string | null;
+  data_criacao: string;
+  data_aceitacao: string | null;
+  data_rejeicao: string | null;
+  vendedor_id: string | null;
+  vendedor_email: string | null;
+}
+
+export default function NegociacoesPage() {
+  const { user: authUser, loading: authLoading } = useRequireAuth(['admin', 'gerente', 'vendedor']);
+  const [negociacoes, setNegociacoes] = useState<Negociacao[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filterEtapa, setFilterEtapa] = useState('');
+  const [user, setUser] = useState<any>(null);
+
+  useEffect(() => {
+    if (authLoading) return;
+
+    if (authUser) {
+      setUser({ id: authUser.id, email: authUser.email });
+      carregarNegociacoes();
+    }
+  }, [authUser, authLoading]);
+
+  const carregarNegociacoes = async () => {
+    try {
+      const role = authUser?.user_metadata?.role;
+      console.log('[NEGOCIACOES PAGE] Carregando negociações. Role:', role, 'ID:', authUser?.id);
+
+      let query = supabase.from('negociacoes').select('*');
+
+      // Aplicar filtro baseado no role
+      if (role === 'vendedor') {
+        // Vendedor: suas negociações + leads externos (vendedor_id NULL)
+        query = query.or(`vendedor_id.eq.${authUser?.id},vendedor_id.is.null`);
+      }
+      // Gerente e Admin: RLS já permite ver todas
+
+      const { data, error } = await query.order('data_criacao', { ascending: false });
+
+      console.log('[NEGOCIACOES PAGE] ✅ Dados retornados:', data);
+      console.log('[NEGOCIACOES PAGE] ❌ Erro:', error);
+
+      setNegociacoes(data || []);
+    } catch (err) {
+      console.error('[NEGOCIACOES PAGE] Erro ao carregar:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const negociacoesFiltr = filterEtapa
+    ? negociacoes.filter(n => n.etapa === filterEtapa)
+    : negociacoes;
+
+  const stats = {
+    total: negociacoes.length,
+    novo_lead: negociacoes.filter(n => n.etapa === 'novo_lead').length,
+    em_negociacao: negociacoes.filter(n => n.etapa === 'em_negociacao').length,
+    venda: negociacoes.filter(n => n.etapa === 'venda').length,
+    perdida: negociacoes.filter(n => n.etapa === 'perdida').length,
+  };
+
+  const getStatusCoberturaBadge = (status: string) => {
+    switch (status) {
+      case 'coberto':
+        return { color: 'bg-green-900/30 border-green-700 text-green-300', label: '✅ Coberto' };
+      case 'fora_da_tabela':
+        return { color: 'bg-amber-900/30 border-amber-700 text-amber-300', label: '⚠️ Fora da Tabela' };
+      case 'pendente':
+      default:
+        return { color: 'bg-yellow-900/30 border-yellow-700 text-yellow-300', label: '⏳ Pendente' };
+    }
+  };
+
+  const getEtapaColor = (etapa: string) => {
+    switch (etapa) {
+      case 'novo_lead': return 'bg-blue-100 text-blue-800 border-blue-300';
+      case 'em_negociacao': return 'bg-yellow-100 text-yellow-800 border-yellow-300';
+      case 'venda': return 'bg-green-100 text-green-800 border-green-300';
+      case 'perdida': return 'bg-red-100 text-red-800 border-red-300';
+      default: return 'bg-gray-100 text-gray-800 border-gray-300';
+    }
+  };
+
+  const getEtapaIcon = (etapa: string) => {
+    switch (etapa) {
+      case 'novo_lead': return <Clock className="w-4 h-4" />;
+      case 'em_negociacao': return <Clock className="w-4 h-4" />;
+      case 'venda': return <CheckCircle2 className="w-4 h-4" />;
+      case 'perdida': return <XCircle className="w-4 h-4" />;
+      default: return null;
+    }
+  };
+
+  const getEtapaLabel = (etapa: string) => {
+    const labels: { [key: string]: string } = {
+      novo_lead: '🆕 Novo Lead',
+      cotacao: '📋 Cotação',
+      em_negociacao: '🤝 Em Negociação',
+      venda: '✅ Venda',
+      perdida: '❌ Perdida',
+    };
+    return labels[etapa] || etapa;
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 flex items-center justify-center">
+        <p className="text-white">Carregando negociações...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950">
+      <PageHeader title="Negociações" userEmail={user?.email} />
+
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12">
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+            <p className="text-slate-400 text-sm mb-1">Total</p>
+            <p className="text-2xl font-bold text-white">{stats.total}</p>
+          </div>
+          <div className="bg-blue-900/30 rounded-xl p-4 border border-blue-700">
+            <p className="text-blue-300 text-sm mb-1">🆕 Novo Lead</p>
+            <p className="text-2xl font-bold text-blue-300">{stats.novo_lead}</p>
+          </div>
+          <div className="bg-yellow-900/30 rounded-xl p-4 border border-yellow-700">
+            <p className="text-yellow-300 text-sm mb-1">🤝 Negociando</p>
+            <p className="text-2xl font-bold text-yellow-300">{stats.em_negociacao}</p>
+          </div>
+          <div className="bg-green-900/30 rounded-xl p-4 border border-green-700">
+            <p className="text-green-300 text-sm mb-1">✅ Vendidas</p>
+            <p className="text-2xl font-bold text-green-300">{stats.venda}</p>
+          </div>
+          <div className="bg-red-900/30 rounded-xl p-4 border border-red-700">
+            <p className="text-red-300 text-sm mb-1">❌ Perdidas</p>
+            <p className="text-2xl font-bold text-red-300">{stats.perdida}</p>
+          </div>
+        </div>
+
+        {/* Filtro */}
+        <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-6 mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <Filter className="w-5 h-5 text-orange-400" />
+            <h3 className="text-white font-semibold">Filtrar por Etapa</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setFilterEtapa('')}
+              className={`px-4 py-2 rounded-lg font-medium transition ${
+                filterEtapa === ''
+                  ? 'bg-orange-500 text-white'
+                  : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+              }`}
+            >
+              Todas
+            </button>
+            {['novo_lead', 'em_negociacao', 'venda', 'perdida'].map(etapa => (
+              <button
+                key={etapa}
+                onClick={() => setFilterEtapa(etapa)}
+                className={`px-4 py-2 rounded-lg font-medium transition ${
+                  filterEtapa === etapa
+                    ? 'bg-orange-500 text-white'
+                    : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+                }`}
+              >
+                {getEtapaLabel(etapa)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Lista */}
+        {negociacoesFiltr.length === 0 ? (
+          <div className="text-center py-12 bg-slate-800/50 rounded-xl border border-slate-700">
+            <p className="text-slate-400">Nenhuma negociação encontrada</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {negociacoesFiltr.map(neg => (
+              <div key={neg.id} className="bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:border-orange-500/50 transition">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2 flex-wrap">
+                      <h3 className="text-lg font-bold text-white">
+                        {neg.veiculo_marca} {neg.veiculo_modelo}
+                      </h3>
+                      <div className="flex gap-2">
+                        <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full border text-sm font-semibold ${getStatusCoberturaBadge(neg.status_cobertura).color}`}>
+                          {getStatusCoberturaBadge(neg.status_cobertura).label}
+                        </span>
+                        <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full border text-sm font-semibold ${getEtapaColor(neg.etapa)}`}>
+                          {getEtapaIcon(neg.etapa)}
+                          {getEtapaLabel(neg.etapa)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="text-slate-400 text-sm space-y-1 mt-2">
+                      <p>👤 Cliente: {neg.cliente_nome}</p>
+                      <p className="text-slate-500">📧 {neg.cliente_email}</p>
+                      {!neg.vendedor_id && (
+                        <p className="text-slate-500 mt-2">💼 Vendedor: Lead Externo</p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-slate-300 font-semibold">#{neg.numero}</p>
+                    <p className="text-slate-500 text-sm">
+                      {new Date(neg.data_criacao).toLocaleDateString('pt-BR')}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {neg.plano_aceito && (
+                    <div>
+                      <p className="text-slate-400 text-xs uppercase">Plano Aceito</p>
+                      <p className="text-green-400 font-semibold">{neg.plano_aceito}</p>
+                    </div>
+                  )}
+                  {neg.etapa === 'venda' && neg.data_aceitacao && (
+                    <div>
+                      <p className="text-slate-400 text-xs uppercase">Data Aceita</p>
+                      <p className="text-green-400 font-semibold">
+                        {new Date(neg.data_aceitacao).toLocaleDateString('pt-BR')}
+                      </p>
+                    </div>
+                  )}
+                  {neg.etapa === 'perdida' && neg.data_rejeicao && (
+                    <div>
+                      <p className="text-slate-400 text-xs uppercase">Data Rejeitada</p>
+                      <p className="text-red-400 font-semibold">
+                        {new Date(neg.data_rejeicao).toLocaleDateString('pt-BR')}
+                      </p>
+                    </div>
+                  )}
+                  {neg.resposta_cliente && (
+                    <div>
+                      <p className="text-slate-400 text-xs uppercase">Resposta</p>
+                      <p className={neg.resposta_cliente === 'aceita' ? 'text-green-400 font-semibold' : 'text-red-400 font-semibold'}>
+                        {neg.resposta_cliente === 'aceita' ? '✅ Aceita' : '❌ Rejeitada'}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

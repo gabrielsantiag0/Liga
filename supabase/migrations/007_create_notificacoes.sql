@@ -33,7 +33,7 @@ BEGIN
     NEW.user_id,
     'cotacao',
     'Nova Cotação Criada',
-    'Cotação #' || NEW.numero || ' - ' || NEW.marca || ' ' || NEW.modelo
+    'Cotação #' || NEW.numero || ' - ' || NEW.entrada->>'marca' || ' ' || NEW.entrada->>'modelo'
   );
   RETURN NEW;
 END;

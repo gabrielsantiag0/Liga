@@ -124,6 +124,7 @@ export default function DashboardPage() {
       const { data } = await supabase
         .from('cotacoes')
         .select('*')
+        .is('arquivada', false)
         .order('data_calculo', { ascending: false });
 
       if (data) {
@@ -502,6 +503,15 @@ export default function DashboardPage() {
                   Histórico de Cotações
                 </button>
               )}
+              {canViewAction('negociacoes') && (
+                <button
+                  onClick={() => router.push('/negociacoes')}
+                  className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 border border-teal-500"
+                >
+                  <Briefcase className="w-5 h-5" />
+                  Negociações
+                </button>
+              )}
               {canViewAction('relatorios') && (
                 <>
                   <button
@@ -536,6 +546,58 @@ export default function DashboardPage() {
                 </button>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Negociações Recentes */}
+        <div className="mt-12">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-bold text-white">🤝 Negociações Recentes</h2>
+            <button
+              onClick={() => router.push('/negociacoes')}
+              className="text-orange-400 hover:text-orange-300 font-semibold text-sm transition"
+            >
+              Ver Todas →
+            </button>
+          </div>
+          <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl border border-slate-700 p-6">
+            {stats.cotações_recentes && stats.cotações_recentes.length > 0 ? (
+              <div className="space-y-3">
+                {stats.cotações_recentes.slice(0, 5).map((cot: any, idx: number) => {
+                  // Buscar status da negociação
+                  const negStatus = cot.resultado?.status || 'em_negociacao';
+                  const getStatusColor = (status: string) => {
+                    switch(status) {
+                      case 'ok': return 'bg-green-500/20 text-green-300 border-green-500/50';
+                      case 'fora': return 'bg-red-500/20 text-red-300 border-red-500/50';
+                      default: return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50';
+                    }
+                  };
+
+                  const getStatusLabel = (status: string) => {
+                    switch(status) {
+                      case 'ok': return '✅ Coberto';
+                      case 'fora': return '❌ Fora';
+                      default: return '⏳ Pendente';
+                    }
+                  };
+
+                  return (
+                    <div key={idx} className="flex items-center justify-between p-4 bg-slate-700/50 rounded-lg border border-slate-600 hover:border-orange-500/50 transition">
+                      <div className="flex-1">
+                        <p className="font-semibold text-white">{cot.entrada?.marca} {cot.entrada?.modelo}</p>
+                        <p className="text-sm text-slate-400">{new Date(cot.data_calculo).toLocaleDateString('pt-BR')}</p>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-sm font-semibold border ${getStatusColor(negStatus)}`}>
+                        {getStatusLabel(negStatus)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-slate-400 text-center py-8">Nenhuma negociação recente</p>
+            )}
           </div>
         </div>
 

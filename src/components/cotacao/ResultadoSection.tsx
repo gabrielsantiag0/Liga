@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import toast from 'react-hot-toast';
-import { Loader, CheckCircle2, AlertTriangle, Mail } from 'lucide-react';
+import { Loader, CheckCircle2, AlertTriangle } from 'lucide-react';
 import PlanoSelector from './PlanoSelector';
 
 interface Resultado {
@@ -38,73 +37,8 @@ export default function ResultadoSection({
   onSuccess,
   loading,
 }: ResultadoSectionProps) {
-  const [sendingEmail, setSendingEmail] = useState(false);
-
-  const handleSendEmail = async () => {
-    if (!user || !formData) {
-      toast.error('Dados incompletos');
-      return;
-    }
-
-    setSendingEmail(true);
-    try {
-      // 1. Salvar cotação no histórico
-      const saveRes = await fetch('/api/cotacoes/save-out-of-table', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          user_id: user.id,
-          entrada: {
-            marca: formData.marca,
-            modelo: formData.modelo,
-            ano_modelo: formData.ano_modelo,
-            uf: formData.uf,
-            valor_fipe_centavos: formData.valor_fipe_centavos,
-            tipo: 'carro',
-          },
-          resultado: {
-            status: 'fora_da_tabela',
-            motivo: resultado?.motivo || 'nao_coberto',
-            regional: resultado?.regional || 'unknown',
-          },
-        }),
-      });
-
-      const saveData = await saveRes.json();
-      if (!saveData.success) throw new Error(saveData.error);
-
-      // 2. Enviar email ao vendedor
-      const emailRes = await fetch('/api/email/out-of-table', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          solicitante_nome: user.user_metadata?.full_name || user.email,
-          solicitante_email: user.email,
-          veiculo_marca: formData.marca,
-          veiculo_modelo: formData.modelo,
-          veiculo_ano: formData.ano_modelo,
-          veiculo_uf: formData.uf,
-          valor_fipe_centavos: formData.valor_fipe_centavos,
-          motivo: resultado?.motivo || 'nao_coberto',
-        }),
-      });
-
-      const emailData = await emailRes.json();
-      if (!emailData.success) throw new Error(emailData.error);
-
-      toast.success('✅ Solicitação enviada! Vendedor será notificado.');
-
-      // Limpar form após sucesso
-      if (onSuccess) {
-        setTimeout(() => onSuccess(), 500);
-      }
-    } catch (err) {
-      console.error('[SEND-EMAIL] ❌ Erro:', err);
-      toast.error('Erro ao processar solicitação');
-    } finally {
-      setSendingEmail(false);
-    }
-  };
+  const [clienteEmail, setClienteEmail] = useState(formData?.cliente_email || '');
+  const [clienteTelefone, setClienteTelefone] = useState(formData?.cliente_telefone || '');
 
   if (loading) {
     return (
@@ -146,22 +80,42 @@ export default function ResultadoSection({
           </p>
         </div>
 
+        <div className="bg-white/5 rounded-lg p-4 mb-4 border border-amber-500/20">
+          <div className="mb-3">
+            <label className="text-amber-200 block mb-2 text-sm font-semibold">📧 Email do Cliente *</label>
+            <input
+              type="email"
+              value={clienteEmail}
+              onChange={(e) => setClienteEmail(e.target.value)}
+              placeholder="cliente@example.com"
+              className="w-full bg-slate-700 text-white p-3 rounded-lg border border-slate-600"
+            />
+          </div>
+          <div>
+            <label className="text-amber-200 block mb-2 text-sm font-semibold">📱 Telefone do Cliente</label>
+            <input
+              type="tel"
+              value={clienteTelefone}
+              onChange={(e) => setClienteTelefone(e.target.value)}
+              placeholder="(11) 99999-9999"
+              className="w-full bg-slate-700 text-white p-3 rounded-lg border border-slate-600"
+            />
+          </div>
+        </div>
+
         <button
-          onClick={handleSendEmail}
-          disabled={sendingEmail}
-          className="w-full px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-lg flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          onClick={() => {
+            if (!clienteEmail) {
+              alert('Preencha o email do cliente!');
+              return;
+            }
+            formData.cliente_email = clienteEmail;
+            formData.cliente_telefone = clienteTelefone;
+            onSave();
+          }}
+          className="w-full px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {sendingEmail ? (
-            <>
-              <Loader className="w-5 h-5 animate-spin" />
-              Enviando...
-            </>
-          ) : (
-            <>
-              <Mail className="w-5 h-5" />
-              Solicitar Negociação Especial
-            </>
-          )}
+          💾 Solicitar Negociação Especial
         </button>
 
         <p className="text-xs text-slate-400 text-center mt-4">
@@ -187,8 +141,39 @@ export default function ResultadoSection({
         />
       </div>
 
+      <div className="bg-white/5 rounded-lg p-4 mb-4 border border-emerald-500/20">
+        <div className="mb-3">
+          <label className="text-emerald-200 block mb-2 text-sm font-semibold">📧 Email do Cliente *</label>
+          <input
+            type="email"
+            value={clienteEmail}
+            onChange={(e) => setClienteEmail(e.target.value)}
+            placeholder="cliente@example.com"
+            className="w-full bg-slate-700 text-white p-3 rounded-lg border border-slate-600"
+          />
+        </div>
+        <div>
+          <label className="text-emerald-200 block mb-2 text-sm font-semibold">📱 Telefone do Cliente</label>
+          <input
+            type="tel"
+            value={clienteTelefone}
+            onChange={(e) => setClienteTelefone(e.target.value)}
+            placeholder="(11) 99999-9999"
+            className="w-full bg-slate-700 text-white p-3 rounded-lg border border-slate-600"
+          />
+        </div>
+      </div>
+
       <button
-        onClick={onSave}
+        onClick={() => {
+          if (!clienteEmail) {
+            alert('Preencha o email do cliente!');
+            return;
+          }
+          formData.cliente_email = clienteEmail;
+          formData.cliente_telefone = clienteTelefone;
+          onSave();
+        }}
         disabled={!selectedPlano || loading}
         className="w-full px-6 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
       >

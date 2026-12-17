@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState, use } from 'react';
-import { ChevronLeft, Download, Home, Check } from 'lucide-react';
+import { ChevronLeft, Download, Home, Check, ThumbsUp, ThumbsDown } from 'lucide-react';
 import Link from 'next/link';
+import toast from 'react-hot-toast';
 
 interface ProposalData {
   numero: number;
@@ -32,6 +33,9 @@ export default function ProposalPage({ params }: any) {
   const { uuid } = use(params);
   const [proposal, setProposal] = useState<ProposalData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [respondendo, setRespondendo] = useState(false);
+  const [jáRespondeu, setJáRespondeu] = useState(false);
+  const [respostaCliente, setRespostaCliente] = useState<'aceita' | 'rejeita' | null>(null);
 
   useEffect(() => {
     if (!uuid) return;
@@ -43,6 +47,15 @@ export default function ProposalPage({ params }: any) {
 
         if (data.success) {
           setProposal(data.proposta);
+
+          // Verificar se já foi respondida
+          const statusRes = await fetch(`/api/negociacoes/status/${uuid}`);
+          const statusData = await statusRes.json();
+
+          if (statusData.success && statusData.respondida) {
+            setJáRespondeu(true);
+            setRespostaCliente(statusData.resposta);
+          }
         }
       } catch (err) {
         console.error('Erro ao carregar proposta:', err);
@@ -56,6 +69,41 @@ export default function ProposalPage({ params }: any) {
 
   const handleDownloadPDF = () => {
     window.print();
+  };
+
+  const handleResponder = async (resposta: 'aceita' | 'rejeita') => {
+    if (respondendo || jáRespondeu) return;
+
+    setRespondendo(true);
+    try {
+      const planoSelecionado = proposal?.resultado.planos.find(p => p.selecionado)?.plano;
+
+      const res = await fetch('/api/negociacoes/responder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cotacao_id: uuid,
+          resposta,
+          plano_aceito: resposta === 'aceita' ? planoSelecionado : null,
+          motivo_rejeicao: resposta === 'rejeita' ? 'Cliente rejeitou via proposta' : null
+        })
+      });
+
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error);
+
+      setJáRespondeu(true);
+      setRespostaCliente(resposta);
+      toast.success(data.message);
+
+      // Rolar para o topo para ver a mensagem
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      console.error('Erro:', error);
+      toast.error('Erro ao processar sua resposta. Tente novamente!');
+    } finally {
+      setRespondendo(false);
+    }
   };
 
   if (loading || !proposal) {
@@ -198,6 +246,54 @@ export default function ProposalPage({ params }: any) {
             </div>
           ))}
         </div>
+
+        {/* Aceitar/Rejeitar Proposta */}
+        {!jáRespondeu && (
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl shadow-lg p-8 border-2 border-blue-200 mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">O que você acha dessa proposta? 🤔</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              <button
+                onClick={() => handleResponder('aceita')}
+                disabled={respondendo}
+                className="flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold rounded-lg transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-lg"
+              >
+                <ThumbsUp size={24} />
+                {respondendo ? 'Processando...' : 'Aceitar Proposta ✅'}
+              </button>
+              <button
+                onClick={() => handleResponder('rejeita')}
+                disabled={respondendo}
+                className="flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-bold rounded-lg transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-lg"
+              >
+                <ThumbsDown size={24} />
+                {respondendo ? 'Processando...' : 'Rejeitar Proposta ❌'}
+              </button>
+            </div>
+            <p className="text-gray-600 text-sm text-center mt-6">Sua resposta será enviada imediatamente ao vendedor</p>
+          </div>
+        )}
+
+        {jáRespondeu && (
+          respostaCliente === 'aceita' ? (
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl shadow-lg p-8 border-2 border-green-300 mb-8">
+              <div className="text-center">
+                <Check size={48} className="text-green-600 mx-auto mb-4" />
+                <h2 className="text-2xl font-bold text-green-800 mb-2">Proposta Aceita! 🎉</h2>
+                <p className="text-green-700 mb-3">Obrigado por confiar em nós!</p>
+                <p className="text-green-600 font-semibold">O vendedor entrará em contato com você em breve para confirmar os detalhes.</p>
+              </div>
+            </div>
+          ) : (
+            <div className="bg-gradient-to-r from-orange-50 to-red-50 rounded-xl shadow-lg p-8 border-2 border-orange-300 mb-8">
+              <div className="text-center">
+                <Check size={48} className="text-orange-600 mx-auto mb-4" />
+                <h2 className="text-2xl font-bold text-orange-800 mb-2">Proposta Rejeitada</h2>
+                <p className="text-orange-700 mb-3">Obrigado pelo seu tempo!</p>
+                <p className="text-orange-600 font-semibold">Se tiver dúvidas, entre em contato com nosso vendedor.</p>
+              </div>
+            </div>
+          )
+        )}
 
         {/* Contato */}
         <div className="bg-white rounded-xl shadow-lg p-8 text-center border-l-4 border-orange-500">
