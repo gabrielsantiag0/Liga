@@ -845,14 +845,12 @@ export default function DashboardPage() {
               <h3 className="text-lg font-semibold text-white mb-6">Top 5 Marcas</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={Array.from(
-                  Array.from(
                     stats.cotações_recentes.reduce((acc, neg) => {
                       const marca = neg.veiculo_marca || 'Desconhecida';
                       acc.set(marca, (acc.get(marca) || 0) + 1);
                       return acc;
                     }, new Map())
-                  ).sort((a: any, b: any) => b[1] - a[1]).slice(0, 5).map(([marca, count]: [string, number]) => ({ marca, count }))}
-                layout="vertical">
+                  ).sort((a: any, b: any) => b[1] - a[1]).slice(0, 5).map(([marca, count]: [string, number]) => ({ marca, count }))} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis type="number" stroke="#94a3b8" />
                   <YAxis dataKey="marca" type="category" stroke="#94a3b8" width={100} />
