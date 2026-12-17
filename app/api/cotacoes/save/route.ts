@@ -1,4 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyAuth } from '@/lib/auth/middleware';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -17,8 +19,17 @@ interface SaveCotacaoRequest {
   cliente_celular?: string;
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
+    // Verificar autenticação (vendedor ou admin)
+    const { user, error: authError } = await verifyAuth(request);
+    if (authError || !user || !['vendedor', 'admin'].includes(user.role)) {
+      return NextResponse.json(
+        { success: false, error: 'Acesso negado' },
+        { status: 403 }
+      );
+    }
+
     const body: SaveCotacaoRequest = await request.json();
 
     console.log('[API/COTACOES] Salvando cotação:', {
@@ -32,7 +43,7 @@ export async function POST(request: Request) {
     });
 
     // Salvar na tabela cotacoes
-    const { data, error } = await supabase
+    const { data, error: dbError } = await supabase
       .from('cotacoes')
       .insert([
         {
@@ -55,9 +66,9 @@ export async function POST(request: Request) {
       ])
       .select('id, numero, data_calculo, valida_ate');
 
-    if (error) {
-      console.error('[API/COTACOES] ❌ Erro ao salvar:', error);
-      return Response.json({ error: error.message }, { status: 500 });
+    if (dbError) {
+      console.error('[API/COTACOES] ❌ Erro ao salvar:', dbError);
+      return Response.json({ error: dbError.message }, { status: 500 });
     }
 
     const cotacaoId = data?.[0]?.id;

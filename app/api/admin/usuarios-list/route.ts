@@ -1,11 +1,21 @@
 import { createClient } from '@supabase/supabase-js';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyAuth } from '@/lib/auth/middleware';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    // Apenas admins
+    const { user, error } = await verifyAuth(request);
+    if (error || !user || user.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, error: 'Acesso negado. Apenas admins podem listar usuários.' },
+        { status: 403 }
+      );
+    }
+
     console.log('[ADMIN API] Buscando usuários da tabela usuarios...');
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey, {
