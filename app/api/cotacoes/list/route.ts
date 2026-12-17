@@ -5,14 +5,23 @@ export async function GET(request: NextRequest) {
   try {
     console.log('[API/COTACOES/LIST] Buscando cotações...');
 
-    // Usar anon key para respeitar RLS
+    // Obter token do header
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '');
+
+    if (!token) {
+      console.error('[API/COTACOES/LIST] Token não encontrado');
+      return NextResponse.json({ success: false, cotacoes: [] }, { status: 401 });
+    }
+
+    // Usar anon key com token para respeitar RLS
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      { global: { headers: { Authorization: `Bearer ${token}` } } }
     );
 
     // Obter usuário da sessão
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser(token);
 
     if (!user) {
       console.error('[API/COTACOES/LIST] Usuário não autenticado');
