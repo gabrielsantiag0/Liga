@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { supabase } from '@/lib/supabase/client';
+import { fetchWithAuth } from '@/lib/api/client';
 import { useRouter } from 'next/navigation';
 import { useRequireAuth } from '@/hooks/useAuth';
 import Image from 'next/image';
@@ -86,9 +87,8 @@ export default function CotacaoPage() {
     if (!selectedPlano || !result || !formData) return;
 
     try {
-      const response = await fetch('/api/cotacoes/save', {
+      const response = await fetchWithAuth('/api/cotacoes/save', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
           user_id: user?.id,
@@ -118,9 +118,8 @@ export default function CotacaoPage() {
     if (!result || !formData) return;
 
     try {
-      const response = await fetch('/api/cotacoes/save-out-of-table', {
+      const response = await fetchWithAuth('/api/cotacoes/save-out-of-table', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           user_id: user?.id,
           cliente_email: formData.cliente_email,

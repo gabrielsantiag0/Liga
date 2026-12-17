@@ -29,7 +29,11 @@ export default function NegociacoesPage() {
   const [negociacoes, setNegociacoes] = useState<Negociacao[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterEtapa, setFilterEtapa] = useState('');
+  const [filterVendedor, setFilterVendedor] = useState('');
+  const [searchCliente, setSearchCliente] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [user, setUser] = useState<any>(null);
+  const itemsPerPage = 10;
 
   useEffect(() => {
     if (authLoading) return;
@@ -67,9 +71,30 @@ export default function NegociacoesPage() {
     }
   };
 
-  const negociacoesFiltr = filterEtapa
-    ? negociacoes.filter(n => n.etapa === filterEtapa)
-    : negociacoes;
+  // Aplicar filtros
+  let negociacoesFiltr = negociacoes;
+
+  if (filterEtapa) {
+    negociacoesFiltr = negociacoesFiltr.filter(n => n.etapa === filterEtapa);
+  }
+
+  if (filterVendedor && authUser?.user_metadata?.role !== 'vendedor') {
+    negociacoesFiltr = negociacoesFiltr.filter(n =>
+      filterVendedor === 'leads' ? !n.vendedor_id : n.vendedor_id === filterVendedor
+    );
+  }
+
+  if (searchCliente) {
+    negociacoesFiltr = negociacoesFiltr.filter(n =>
+      n.cliente_nome.toLowerCase().includes(searchCliente.toLowerCase()) ||
+      n.cliente_email.toLowerCase().includes(searchCliente.toLowerCase())
+    );
+  }
+
+  // Paginação
+  const totalPages = Math.ceil(negociacoesFiltr.length / itemsPerPage);
+  const startIdx = (currentPage - 1) * itemsPerPage;
+  const negociacoesPaginadas = negociacoesFiltr.slice(startIdx, startIdx + itemsPerPage);
 
   const stats = {
     total: negociacoes.length,
@@ -159,47 +184,98 @@ export default function NegociacoesPage() {
           </div>
         </div>
 
-        {/* Filtro */}
+        {/* Filtros */}
         <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-6 mb-8">
-          <div className="flex items-center gap-2 mb-4">
-            <Filter className="w-5 h-5 text-orange-400" />
-            <h3 className="text-white font-semibold">Filtrar por Etapa</h3>
+          {/* Busca por cliente */}
+          <div className="mb-6">
+            <label className="text-white font-semibold text-sm mb-2 block">🔍 Buscar Cliente</label>
+            <input
+              type="text"
+              placeholder="Nome ou email do cliente..."
+              value={searchCliente}
+              onChange={(e) => {
+                setSearchCliente(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full px-4 py-2 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-orange-500 outline-none"
+            />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setFilterEtapa('')}
-              className={`px-4 py-2 rounded-lg font-medium transition ${
-                filterEtapa === ''
-                  ? 'bg-orange-500 text-white'
-                  : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
-              }`}
-            >
-              Todas
-            </button>
-            {['novo_lead', 'em_negociacao', 'venda', 'perdida'].map(etapa => (
+
+          {/* Filtro por Etapa */}
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-3">
+              <Filter className="w-5 h-5 text-orange-400" />
+              <h3 className="text-white font-semibold">Filtrar por Etapa</h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
               <button
-                key={etapa}
-                onClick={() => setFilterEtapa(etapa)}
+                onClick={() => {
+                  setFilterEtapa('');
+                  setCurrentPage(1);
+                }}
                 className={`px-4 py-2 rounded-lg font-medium transition ${
-                  filterEtapa === etapa
+                  filterEtapa === ''
                     ? 'bg-orange-500 text-white'
                     : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
                 }`}
               >
-                {getEtapaLabel(etapa)}
+                Todas
               </button>
-            ))}
+              {['novo_lead', 'em_negociacao', 'venda', 'perdida'].map(etapa => (
+                <button
+                  key={etapa}
+                  onClick={() => {
+                    setFilterEtapa(etapa);
+                    setCurrentPage(1);
+                  }}
+                  className={`px-4 py-2 rounded-lg font-medium transition ${
+                    filterEtapa === etapa
+                      ? 'bg-orange-500 text-white'
+                      : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+                  }`}
+                >
+                  {getEtapaLabel(etapa)}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {/* Filtro por Vendedor (apenas para gerente/admin) */}
+          {(authUser?.user_metadata?.role === 'gerente' || authUser?.user_metadata?.role === 'admin') && (
+            <div>
+              <label className="text-white font-semibold text-sm mb-2 block">👤 Filtrar por Vendedor</label>
+              <select
+                value={filterVendedor}
+                onChange={(e) => {
+                  setFilterVendedor(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="w-full px-4 py-2 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-orange-500 outline-none"
+              >
+                <option value="">Todos os vendedores</option>
+                <option value="leads">Leads Externos</option>
+                {/* Adicionar vendedores dinamicamente se necessário */}
+              </select>
+            </div>
+          )}
+        </div>
+
+        {/* Info */}
+        <div className="mb-4 flex justify-between items-center">
+          <p className="text-slate-300 text-sm">
+            Exibindo <span className="font-semibold">{negociacoesPaginadas.length}</span> de <span className="font-semibold">{negociacoesFiltr.length}</span> negociações
+          </p>
         </div>
 
         {/* Lista */}
-        {negociacoesFiltr.length === 0 ? (
+        {negociacoesPaginadas.length === 0 ? (
           <div className="text-center py-12 bg-slate-800/50 rounded-xl border border-slate-700">
             <p className="text-slate-400">Nenhuma negociação encontrada</p>
           </div>
         ) : (
-          <div className="space-y-4">
-            {negociacoesFiltr.map(neg => (
+          <>
+            <div className="space-y-4">
+              {negociacoesPaginadas.map(neg => (
               <div key={neg.id} className="bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:border-orange-500/50 transition">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -267,7 +343,45 @@ export default function NegociacoesPage() {
                 </div>
               </div>
             ))}
-          </div>
+            </div>
+
+            {/* Paginação */}
+            {totalPages > 1 && (
+              <div className="mt-8 flex justify-center items-center gap-2">
+                <button
+                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage === 1}
+                  className="px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-600"
+                >
+                  ← Anterior
+                </button>
+
+                <div className="flex gap-1">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                    <button
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-3 py-2 rounded-lg font-medium transition ${
+                        currentPage === page
+                          ? 'bg-orange-500 text-white'
+                          : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage === totalPages}
+                  className="px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-600"
+                >
+                  Próxima →
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
