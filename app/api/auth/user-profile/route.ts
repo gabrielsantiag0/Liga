@@ -1,18 +1,28 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
+import jwt from 'jsonwebtoken';
 
 export async function GET(request: NextRequest) {
   try {
-    // Use anon key to get user
-    const supabaseAnon = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    );
+    // Get JWT from Authorization header
+    const authHeader = request.headers.get('Authorization');
+    console.log('[AUTH/PROFILE] Auth header:', authHeader ? 'present' : 'missing');
 
-    const { data: { user } } = await supabaseAnon.auth.getUser();
-    if (!user) {
+    if (!authHeader?.startsWith('Bearer ')) {
       return NextResponse.json({ success: false }, { status: 401 });
     }
+
+    const token = authHeader.slice(7);
+
+    // Verify JWT and extract email
+    const decoded = jwt.decode(token) as any;
+    if (!decoded?.email) {
+      console.log('[AUTH/PROFILE] Invalid JWT');
+      return NextResponse.json({ success: false }, { status: 401 });
+    }
+
+    const userEmail = decoded.email;
+    console.log('[AUTH/PROFILE] Email from JWT:', userEmail);
 
     // Use service role to fetch user profile
     const supabaseAdmin = createClient(
@@ -23,17 +33,17 @@ export async function GET(request: NextRequest) {
     const { data: userData, error } = await supabaseAdmin
       .from('usuarios')
       .select('nome, perfil')
-      .eq('email', user.email)
+      .eq('email', userEmail)
       .maybeSingle();
 
     if (error) {
-      console.error('[AUTH/PROFILE] Erro:', error);
+      console.error('[AUTH/PROFILE] Erro DB:', error);
     }
 
     console.log('[AUTH/PROFILE] Encontrado:', userData);
-    return NextResponse.json({ 
-      success: true, 
-      nome: userData?.nome || user.email?.split('@')[0],
+    return NextResponse.json({
+      success: true,
+      nome: userData?.nome || userEmail?.split('@')[0],
       perfil: userData?.perfil || 'vendedor'
     });
   } catch (err) {

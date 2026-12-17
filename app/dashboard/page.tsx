@@ -60,24 +60,35 @@ export default function DashboardPage() {
     if (authUser) {
       // Buscar nome via API (usa service role)
       console.log('[DASHBOARD] Buscando nome para:', authUser.email);
-      fetch('/api/auth/user-profile')
-        .then(res => res.json())
-        .then(data => {
-          console.log('[DASHBOARD] Perfil retornado:', data);
-          setUser({
-            id: authUser.id,
-            email: authUser.email,
-            nome: data.nome || authUser.email?.split('@')[0]
-          });
+
+      // Get session and token
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        const token = session?.access_token;
+        console.log('[DASHBOARD] Token disponível:', !!token);
+
+        fetch('/api/auth/user-profile', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
         })
-        .catch(err => {
-          console.error('[DASHBOARD] Erro ao buscar perfil:', err);
-          setUser({
-            id: authUser.id,
-            email: authUser.email,
-            nome: authUser.email?.split('@')[0]
+          .then(res => res.json())
+          .then(data => {
+            console.log('[DASHBOARD] Perfil retornado:', data);
+            setUser({
+              id: authUser.id,
+              email: authUser.email,
+              nome: data.nome || authUser.email?.split('@')[0]
+            });
+          })
+          .catch(err => {
+            console.error('[DASHBOARD] Erro ao buscar perfil:', err);
+            setUser({
+              id: authUser.id,
+              email: authUser.email,
+              nome: authUser.email?.split('@')[0]
+            });
           });
-        });
+      });
 
       setProfile(authUser.role || 'vendedor');
       setLoading(false);
