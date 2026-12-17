@@ -126,6 +126,164 @@ export default function ProposalPage({ params }: any) {
     );
   }
 
+  // Se for cotação FORA DA TABELA, renderizar página especial
+  if (proposal?.resultado?.status === 'fora_da_tabela') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-amber-300 via-orange-300 to-orange-200">
+        <div className="max-w-2xl mx-auto px-4 py-12">
+          {/* Logo */}
+          <div className="text-center mb-12">
+            <img src="/logo-liga.svg" alt="LIGA" className="h-14 mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-gray-900">Sua Solicitação! 🎉</h1>
+          </div>
+
+          {/* Card Principal */}
+          <div className="bg-white rounded-2xl shadow-2xl p-8 mb-8 border-t-4 border-orange-500">
+            <div className="text-center mb-8">
+              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Check size={32} className="text-orange-600" />
+              </div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">Recebemos sua solicitação! 📋</h2>
+              <p className="text-lg text-gray-700 mb-4">Obrigado por confiar em nós para encontrar a melhor solução</p>
+            </div>
+
+            {/* Dados do Veículo */}
+            <div className="bg-gray-50 rounded-lg p-6 mb-8 border-l-4 border-orange-500">
+              <h3 className="font-bold text-gray-900 mb-4 text-lg">🚗 Seu Veículo</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm text-gray-600 font-semibold">Marca</p>
+                  <p className="text-lg font-bold text-gray-900">{proposal.entrada.marca}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 font-semibold">Modelo</p>
+                  <p className="text-lg font-bold text-gray-900">{proposal.entrada.modelo}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 font-semibold">Ano</p>
+                  <p className="text-lg font-bold text-orange-600">{proposal.entrada.ano_modelo}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 font-semibold">Estado</p>
+                  <p className="text-lg font-bold text-gray-900">{proposal.entrada.uf}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Oferta Especial */}
+            <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg p-6 mb-8 border-2 border-orange-200">
+              <h3 className="font-bold text-gray-900 mb-3 text-lg">✨ Temos uma Oferta Especial!</h3>
+              <p className="text-gray-700 mb-4">
+                Embora este modelo não esteja na tabela padrão, temos soluções customizadas que atendem perfeitamente seus interesses em proteção veicular.
+              </p>
+              <p className="text-gray-700">
+                Nosso time de especialistas está analisando a melhor proposta para você!
+              </p>
+            </div>
+
+            {/* Opções de Resposta */}
+            <div className="space-y-4">
+              <p className="text-gray-700 font-semibold text-center mb-4">O que você deseja fazer?</p>
+
+              <button
+                onClick={async () => {
+                  setRespondendo(true);
+                  try {
+                    const res = await fetch('/api/negociacoes/responder', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        cotacao_id: uuid,
+                        resposta: 'aceita',
+                        plano_aceito: null,
+                      })
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.error);
+                    setJáRespondeu(true);
+                    setRespostaCliente('aceita');
+                    toast.success('✅ Vamos enviar uma oferta especial!');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } catch (error) {
+                    console.error('Erro:', error);
+                    toast.error('Erro ao processar sua resposta');
+                  } finally {
+                    setRespondendo(false);
+                  }
+                }}
+                disabled={respondendo || jáRespondeu}
+                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold rounded-lg transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-lg"
+              >
+                <ThumbsUp size={24} />
+                {respondendo ? 'Processando...' : 'Sim, envie uma oferta! ✅'}
+              </button>
+
+              <button
+                onClick={async () => {
+                  setRespondendo(true);
+                  try {
+                    const res = await fetch('/api/negociacoes/responder', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        cotacao_id: uuid,
+                        resposta: 'rejeita',
+                        plano_aceito: null,
+                      })
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.error);
+                    setJáRespondeu(true);
+                    setRespostaCliente('rejeita');
+                    toast.success('Ok! Vamos apenas aguardar seu contato');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } catch (error) {
+                    console.error('Erro:', error);
+                    toast.error('Erro ao processar sua resposta');
+                  } finally {
+                    setRespondendo(false);
+                  }
+                }}
+                disabled={respondendo || jáRespondeu}
+                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold rounded-lg transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-lg"
+              >
+                <ThumbsDown size={24} />
+                {respondendo ? 'Processando...' : 'Vou aguardar contato ⏳'}
+              </button>
+            </div>
+
+            {jáRespondeu && (
+              <div className="mt-8 pt-8 border-t-2 border-gray-200">
+                {respostaCliente === 'aceita' ? (
+                  <div className="bg-green-50 rounded-lg p-6 text-center border-l-4 border-green-500">
+                    <Check size={40} className="text-green-600 mx-auto mb-3" />
+                    <h3 className="text-2xl font-bold text-green-800 mb-2">Obrigado! 🎉</h3>
+                    <p className="text-green-700">Vamos enviar uma proposta especial em breve!</p>
+                    <p className="text-green-600 text-sm mt-2">O vendedor entrará em contato com você em breve.</p>
+                  </div>
+                ) : (
+                  <div className="bg-blue-50 rounded-lg p-6 text-center border-l-4 border-blue-500">
+                    <Check size={40} className="text-blue-600 mx-auto mb-3" />
+                    <h3 className="text-2xl font-bold text-blue-800 mb-2">Registrado! ✅</h3>
+                    <p className="text-blue-700">Vamos aguardar seu contato</p>
+                    <p className="text-blue-600 text-sm mt-2">Pode entrar em contato conosco quando precisar.</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Footer */}
+          <div className="text-center">
+            <Link href="/dashboard" className="inline-block px-6 py-3 bg-white text-orange-600 font-semibold rounded-lg shadow-md hover:shadow-lg transition">
+              ← Voltar ao Dashboard
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-300 via-yellow-300 to-orange-200">
       {/* Header */}
