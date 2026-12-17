@@ -209,7 +209,7 @@ export default function DashboardPage() {
       const { data: session } = await supabase.auth.getSession();
       const token = session?.session?.access_token;
 
-      const res = await fetch('/api/negociacoes/list', {
+      const res = await fetchWithAuth('/api/negociacoes/list', {
         headers: {
           'Authorization': `Bearer ${token}`
         }

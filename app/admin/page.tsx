@@ -203,7 +203,7 @@ export default function AdminPage() {
 
   const handleSaveConfiguracoes = async () => {
     try {
-      const res = await fetch('/api/admin/configuracoes', {
+      const res = await fetchWithAuth('/api/admin/configuracoes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(configuracoes),
