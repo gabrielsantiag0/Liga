@@ -79,6 +79,14 @@ export default function AdminPage() {
     return { valid: errors.length === 0, errors };
   };
 
+  const getPasswordRequirements = (pwd: string) => ({
+    hasLength: pwd.length >= 8,
+    hasUppercase: /[A-Z]/.test(pwd),
+    hasLowercase: /[a-z]/.test(pwd),
+    hasNumber: /[0-9]/.test(pwd),
+    hasSpecial: /[!@#$%^&*]/.test(pwd),
+  });
+
   const handleEditRole = async () => {
     if (!editingUser || !editingRole || !editingNome) {
       toast.error('Preencha todos os campos');
@@ -434,7 +442,7 @@ export default function AdminPage() {
       {/* Modais */}
       <ModalEditarRole isOpen={modalType === 'edit-role'} email={editingUser?.email || ''} role={editingRole} nome={editingNome} onRoleChange={setEditingRole} onNomeChange={setEditingNome} onConfirm={handleEditRole} onClose={() => { setModalType(null); setEditingUser(null); }} />
 
-      <ModalResetarSenha isOpen={modalType === 'reset-password'} email={editingUser?.email || ''} password={newPassword} confirmPassword={confirmPassword} showPassword={showPassword} onPasswordChange={setNewPassword} onConfirmChange={setConfirmPassword} onShowPassword={() => setShowPassword(!showPassword)} onConfirm={handleResetPassword} onClose={() => { setModalType(null); setEditingUser(null); }} passwordRequirements={validatePassword(newPassword)} />
+      <ModalResetarSenha isOpen={modalType === 'reset-password'} email={editingUser?.email || ''} password={newPassword} confirmPassword={confirmPassword} showPassword={showPassword} onPasswordChange={setNewPassword} onConfirmChange={setConfirmPassword} onShowPassword={() => setShowPassword(!showPassword)} onConfirm={handleResetPassword} onClose={() => { setModalType(null); setEditingUser(null); }} passwordRequirements={getPasswordRequirements(newPassword)} />
 
       <ModalCriarUsuario
         isOpen={modalType === 'create-user'}

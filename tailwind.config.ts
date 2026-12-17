@@ -13,14 +13,14 @@ const withoutLab = (colors: any) => {
   return result;
 };
 
-const config: Config = {
+const config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx}',
     './src/**/*.{js,ts,jsx,tsx}',
   ],
   corePlugins: {
     colorOpacity: false,
-  } as any,
+  },
   theme: {
     extend: {
       fontFamily: {

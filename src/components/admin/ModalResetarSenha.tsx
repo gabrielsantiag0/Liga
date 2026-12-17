@@ -112,9 +112,9 @@ export default function ModalResetarSenha({ isOpen, onClose, password = '', conf
           >
             Cancelar
           </button>
-          <button 
-            onClick={() => {
-              onResetar(senha);
+          <button
+            onClick={async () => {
+              await onConfirm();
               setSenha('');
               setConfirmar('');
               setShowSenha(false);

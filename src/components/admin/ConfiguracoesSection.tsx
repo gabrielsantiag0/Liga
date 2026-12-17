@@ -99,7 +99,7 @@ export default function ConfiguracoesSection({ taxa_participacao, adesao_padrao,
       if (data.success) {
         toast.success('✅ Configurações salvas com sucesso!');
         setChanged(false);
-        if (onSalvar) onSalvar(config);
+        if (onSave) await onSave();
       } else {
         toast.error(data.error || 'Erro ao salvar');
       }
