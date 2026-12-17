@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     const { data: proposta, error } = await supabase
       .from('cotacoes')
       .select('*')
-      .eq('numero', parseInt(proposta_id))
+      .eq('id', proposta_id)
       .single();
 
     if (error || !proposta) {
