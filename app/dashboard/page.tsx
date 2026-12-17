@@ -213,7 +213,7 @@ export default function DashboardPage() {
       // Filtros por role
       if (profile === 'vendedor') {
         // Vendedor vê apenas suas próprias
-        query = query.eq('usuario_id', authUser?.id);
+        query = query.eq('vendedor_id', authUser?.id);
       }
       // Admin e Gerente veem tudo (sem filtro)
 
