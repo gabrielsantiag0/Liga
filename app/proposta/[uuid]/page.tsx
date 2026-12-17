@@ -48,13 +48,18 @@ export default function ProposalPage({ params }: any) {
         if (data.success) {
           setProposal(data.proposta);
 
-          // Verificar se já foi respondida
+          // Verificar se já foi respondida (funciona para ambos: coberto e fora)
           const statusRes = await fetch(`/api/negociacoes/status/${uuid}`);
           const statusData = await statusRes.json();
 
+          console.log('[PROPOSTA PAGE] Status:', statusData);
+
           if (statusData.success && statusData.respondida) {
+            console.log('[PROPOSTA PAGE] ✅ Já foi respondida:', statusData.resposta);
             setJáRespondeu(true);
             setRespostaCliente(statusData.resposta);
+          } else {
+            console.log('[PROPOSTA PAGE] Aguardando resposta...');
           }
         }
       } catch (err) {
@@ -117,9 +122,6 @@ export default function ProposalPage({ params }: any) {
         ) : (
           <div className="text-center">
             <p className="text-gray-800 font-semibold mb-4">Proposta não encontrada</p>
-            <Link href="/dashboard" className="text-orange-600 hover:text-orange-700 font-semibold">
-              Voltar ao Dashboard
-            </Link>
           </div>
         )}
       </div>
@@ -273,12 +275,6 @@ export default function ProposalPage({ params }: any) {
             )}
           </div>
 
-          {/* Footer */}
-          <div className="text-center">
-            <Link href="/dashboard" className="inline-block px-6 py-3 bg-white text-orange-600 font-semibold rounded-lg shadow-md hover:shadow-lg transition">
-              ← Voltar ao Dashboard
-            </Link>
-          </div>
         </div>
       </div>
     );

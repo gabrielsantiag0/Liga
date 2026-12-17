@@ -123,6 +123,8 @@ export default function CotacaoPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           user_id: user?.id,
+          cliente_email: formData.cliente_email,
+          cliente_celular: formData.cliente_celular,
           entrada: {
             marca: formData.marca,
             modelo: formData.modelo,
@@ -143,7 +145,7 @@ export default function CotacaoPage() {
       console.log('[SAVE-OUT-OF-TABLE] Resposta:', data);
 
       if (data.success) {
-        setLastSavedData({ numero: data.numero, id: data.numero });
+        setLastSavedData({ numero: data.numero, id: data.cotacao_id, cliente_email: formData.cliente_email });
         setShowPostSaveModal(true);
         toast.success('Solicitação salva com sucesso!');
       } else {
@@ -262,7 +264,7 @@ Valor FIPE: R$ ${(formData.valor_fipe_centavos / 100).toLocaleString('pt-BR')}
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                          proposta_id: lastSavedData.numero,
+                          proposta_id: lastSavedData.id,
                           email_destinatario: formData.cliente_email,
                           tipo_email: 'out-of-table-notification',
                         }),
@@ -276,7 +278,7 @@ Valor FIPE: R$ ${(formData.valor_fipe_centavos / 100).toLocaleString('pt-BR')}
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                          proposta_id: lastSavedData.numero,
+                          proposta_id: lastSavedData.id,
                           email_destinatario: formData.cliente_email,
                         }),
                       });

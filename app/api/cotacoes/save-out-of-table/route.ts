@@ -53,7 +53,10 @@ export async function POST(request: NextRequest) {
       throw new Error(`Erro ao inserir: ${error}`);
     }
 
-    console.log('[SAVE-OUT-OF-TABLE] ✅ Cotação #' + nextNumber + ' salva!');
+    const cotacaoData = await insertRes.json() as any[];
+    const cotacaoId = cotacaoData?.[0]?.id;
+
+    console.log('[SAVE-OUT-OF-TABLE] ✅ Cotação #' + nextNumber + ' salva! ID:', cotacaoId);
 
     // Criar negociação automaticamente
     const negInsertRes = await fetch(
@@ -66,7 +69,7 @@ export async function POST(request: NextRequest) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          cotacao_id: null, // Será vinculado depois se necessário
+          cotacao_id: cotacaoId, // Vincular à cotação criada
           vendedor_id: body.user_id || null,
           cliente_nome: 'Cliente',
           cliente_email: body.cliente_email || 'nao-informado@example.com',
@@ -88,6 +91,7 @@ export async function POST(request: NextRequest) {
       success: true,
       message: `Cotação #${nextNumber} registrada no histórico!`,
       numero: nextNumber,
+      cotacao_id: cotacaoId,
     });
   } catch (error) {
     console.error('[SAVE-OUT-OF-TABLE] ❌ Erro:', error);

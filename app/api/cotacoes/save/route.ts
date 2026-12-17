@@ -12,7 +12,9 @@ interface SaveCotacaoRequest {
   resultado: any;
   valida_ate: string;
   user_id: string;
-  plano_selecionado?: string; // Plano escolhido pelo vendedor
+  plano_selecionado?: string;
+  cliente_email?: string;
+  cliente_celular?: string;
 }
 
 export async function POST(request: Request) {
@@ -69,8 +71,8 @@ export async function POST(request: Request) {
           cotacao_id: cotacaoId,
           vendedor_id: body.user_id,
           cliente_nome: 'Cliente',
-          cliente_email: 'nao-informado@example.com',
-          cliente_celular: '',
+          cliente_email: body.cliente_email || 'nao-informado@example.com',
+          cliente_celular: body.cliente_celular || '',
           veiculo_marca: body.marca,
           veiculo_modelo: body.modelo,
           veiculo_uf: body.uf,
