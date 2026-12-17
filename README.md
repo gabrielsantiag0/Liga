@@ -30,12 +30,51 @@ SUPABASE_SERVICE_ROLE_KEY=...
 RESEND_API_KEY=...
 ```
 
-### 3. Inicie
+### 3. Configure Banco de Dados (Supabase)
+
+#### Opção A: Usar Supabase Existente
+Já está configurado! Apenas use as chaves no `.env.local`
+
+#### Opção B: Novo Supabase (Produção)
+1. Ir para https://supabase.com
+2. Criar novo projeto
+3. Aguardar criação (2-3 min)
+4. Ir para **SQL Editor**
+5. Executar migrations em `supabase/migrations/`
+6. Copiar chaves para `.env.local`
+
+```bash
+# Verificar migrations
+ls supabase/migrations/
+
+# No Supabase SQL Editor:
+# 1. Abrir arquivo: 001_create_tables.sql
+# 2. Copiar conteúdo
+# 3. Colar no SQL Editor
+# 4. Executar (Cmd + Enter)
+# 5. Repetir para outros .sql
+```
+
+#### Criar Usuários de Teste (SQL)
+```sql
+-- No Supabase Auth → Users, criar 3 usuários:
+-- admin@liga.test / admin123
+-- gerente@liga.test / gerente123
+-- vendedor@liga.test / vendedor123
+
+-- Depois no SQL Editor:
+INSERT INTO usuarios (id, email, nome, perfil, ativo)
+SELECT id, email, 'Admin User', 'admin', true
+FROM auth.users WHERE email = 'admin@liga.test';
+-- Repetir para gerente e vendedor
+```
+
+### 4. Inicie
 ```bash
 npm run dev
 ```
 
-### 4. Acesse
+### 5. Acesse
 - 🌐 http://localhost:3000
 - 🧮 http://localhost:3000/cotacao
 - 📊 http://localhost:3000/dashboard
@@ -130,12 +169,61 @@ npm run test:all         # Todos os testes
 
 ---
 
+## 🗄️ Banco de Dados
+
+### Tabelas Principais
+
+```sql
+-- Usuários
+users (email, senha, role) → Supabase Auth
+
+-- Tabela customizada
+usuarios (id, email, nome, perfil, ativo)
+
+-- Cotações
+cotacoes (numero, cliente, veiculo, valor_fipe, tabela_id, entrada JSON)
+
+-- Negociações
+negociacoes (numero, cliente, vendedor, etapa, status_cobertura, resposta_cliente)
+
+-- Planos & Tabelas
+tabelas_precos, faixas, planos, adicionais
+```
+
+### Migrations
+
+Todos os arquivos `.sql` em `supabase/migrations/`:
+
+```bash
+001_create_tables.sql              # Tabelas principais
+002_create_indices.sql             # Índices de performance
+003_create_rls_policies.sql        # Row-Level Security
+004_seed_data.sql                  # Dados iniciais (optional)
+...
+```
+
+**Para aplicar**:
+1. Supabase Dashboard → SQL Editor
+2. Copiar conteúdo de cada arquivo .sql
+3. Executar no editor
+4. Verificar sem erros
+
+### RLS (Row-Level Security)
+
+✅ **Já configurado!**
+- Usuários veem apenas seus dados
+- Admin vê tudo
+- Gerente vê apenas sua equipe
+
+---
+
 ## 📚 Documentação
 
 - 📖 [Manual de Uso](./MANUAL-DE-USO.md)
 - 🏗️ [Arquitetura](./docs/ARQUITETURA.md)
 - 📋 [Playbook (26 Regras)](./src/lib/rag/playbook.md)
 - 📊 [Dados](./dados.json)
+- 🗂️ [Migrations](./supabase/migrations/)
 
 ---
 
