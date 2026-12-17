@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { supabase } from '@/lib/supabase/client';
+import { fetchWithAuth } from '@/lib/api/client';
 import { useRouter } from 'next/navigation';
 import PageHeader from '@/components/layout/PageHeader';
 import { useRequireAuth } from '@/hooks/useAuth';
@@ -63,7 +64,7 @@ export default function HistoricoPage() {
         setUser(user);
 
         // Buscar TODAS as cotações com email do usuário
-        const res = await fetch('/api/cotacoes/list');
+        const res = await fetchWithAuth('/api/cotacoes/list');
         const apiData = await res.json();
 
         if (apiData.success) {
