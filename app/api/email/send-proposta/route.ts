@@ -10,6 +10,13 @@ const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 const supabase = createClient(supabaseUrl, supabaseKey);
 const resend = resendKey ? new Resend(resendKey) : null;
 
+// Links do e-mail precisam do dominio publico: na Vercel o proprio deploy informa qual e.
+const appUrl =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
+
 export async function POST(request: NextRequest) {
   try {
     const { proposta_id, email_destinatario } = await request.json();
@@ -230,7 +237,7 @@ export async function POST(request: NextRequest) {
 
               <div class="cta-box">
                 <p><strong style="color: #1a1a1a;">Clique no botão abaixo para visualizar sua proposta completa:</strong></p>
-                <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/proposta/${proposta.id}" class="cta-button">
+                <a href="${appUrl}/proposta/${proposta.id}" class="cta-button">
                   📄 Ver Proposta Completa
                 </a>
               </div>
