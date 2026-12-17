@@ -7,6 +7,7 @@ interface ModalEditarRoleProps {
   isOpen: boolean;
   onClose: () => void;
   onConfirm: () => Promise<void>;
+  email: string;
   role: string;
   nome: string;
   onRoleChange: (role: string) => void;

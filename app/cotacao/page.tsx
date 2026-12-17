@@ -94,7 +94,7 @@ export default function CotacaoPage() {
           user_id: user?.id,
           plano_selecionado: selectedPlano,
           resultado: result,
-          valida_ate: result.valida_ate,
+          valida_ate: (result && 'valida_ate' in result) ? (result as any).valida_ate : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         }),
       });
 
@@ -135,8 +135,8 @@ export default function CotacaoPage() {
           },
           resultado: {
             status: 'fora_da_tabela',
-            motivo: result?.motivo || 'nao_coberto',
-            regional: result?.regional || 'unknown',
+            motivo: (result && 'motivo' in result) ? (result as any).motivo : 'nao_coberto',
+            regional: (result && 'regional' in result) ? (result as any).regional : 'unknown',
           },
         }),
       });

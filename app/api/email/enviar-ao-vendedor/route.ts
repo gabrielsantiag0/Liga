@@ -49,7 +49,8 @@ export async function POST(req: NextRequest) {
 
     console.log('[EMAIL/VENDEDOR] ✅ Email enviado:', response);
 
-    return NextResponse.json({ success: true, messageId: response.id });
+    const messageId = (response && 'id' in response ? (response as any).id : null) || 'enviado';
+    return NextResponse.json({ success: true, messageId });
   } catch (err) {
     console.error('[EMAIL/VENDEDOR] Erro:', err);
     return NextResponse.json(

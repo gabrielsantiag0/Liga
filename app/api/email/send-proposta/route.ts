@@ -288,13 +288,14 @@ export async function POST(request: NextRequest) {
           html: htmlContent,
         });
 
-        console.log('[EMAIL] ✅ Email enviado via Resend:', result?.id || 'enviado');
+        const messageId = (result && 'id' in result ? (result as any).id : null) || 'enviado';
+        console.log('[EMAIL] ✅ Email enviado via Resend:', messageId);
 
         return NextResponse.json({
           success: true,
           message: 'Proposta enviada com sucesso!',
           email: email_destinatario,
-          messageId: result?.id,
+          messageId,
         });
       } catch (resendError: any) {
         console.error('[EMAIL] ❌ Erro Resend:', resendError);

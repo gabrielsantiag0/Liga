@@ -5,8 +5,22 @@ import { useState } from 'react';
 
 interface ModalResetarSenhaProps {
   isOpen: boolean;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  showPassword: boolean;
+  onPasswordChange: (password: string) => void;
+  onConfirmChange: (confirm: string) => void;
+  onShowPassword: () => void;
+  onConfirm: () => Promise<void>;
   onClose: () => void;
-  onResetar: (novaSenha: string) => void;
+  passwordRequirements?: {
+    hasLength?: boolean;
+    hasUppercase?: boolean;
+    hasLowercase?: boolean;
+    hasNumber?: boolean;
+    hasSpecial?: boolean;
+  };
 }
 
 export default function ModalResetarSenha({ isOpen, onClose, onResetar }: ModalResetarSenhaProps) {

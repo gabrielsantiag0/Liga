@@ -18,6 +18,7 @@ import {
   Briefcase,
   CheckCircle2,
   User,
+  Users,
   Menu,
   X,
   Plus,
@@ -226,12 +227,12 @@ export default function DashboardPage() {
 
       if (negociacoes) {
         const hoje = new Date().toLocaleDateString('pt-BR');
-        const hojeCount = negociacoes.filter(n =>
+        const hojeCount = negociacoes.filter((n: any) =>
           new Date(n.data_criacao).toLocaleDateString('pt-BR') === hoje
         ).length;
 
-        const vendas = negociacoes.filter(n => n.etapa === 'venda').length;
-        const perdidas = negociacoes.filter(n => n.etapa === 'perdida').length;
+        const vendas = negociacoes.filter((n: any) => n.etapa === 'venda').length;
+        const perdidas = negociacoes.filter((n: any) => n.etapa === 'perdida').length;
         const taxa = negociacoes.length > 0 ? Math.round((vendas / negociacoes.length) * 100) : 0;
 
         setStats({
@@ -844,12 +845,13 @@ export default function DashboardPage() {
               <h3 className="text-lg font-semibold text-white mb-6">Top 5 Marcas</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={Array.from(
-                  stats.cotações_recentes.reduce((acc, neg) => {
-                    const marca = neg.veiculo_marca || 'Desconhecida';
-                    acc.set(marca, (acc.get(marca) || 0) + 1);
-                    return acc;
-                  }, new Map())
-                ).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([marca, count]) => ({ marca, count }))}
+                  Array.from(
+                    stats.cotações_recentes.reduce((acc, neg) => {
+                      const marca = neg.veiculo_marca || 'Desconhecida';
+                      acc.set(marca, (acc.get(marca) || 0) + 1);
+                      return acc;
+                    }, new Map())
+                  ).sort((a: any, b: any) => b[1] - a[1]).slice(0, 5).map(([marca, count]: [string, number]) => ({ marca, count }))}
                 layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis type="number" stroke="#94a3b8" />

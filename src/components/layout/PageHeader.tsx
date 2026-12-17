@@ -10,6 +10,7 @@ interface PageHeaderProps {
   title: string;
   userEmail?: string;
   userRole?: string;
+  showBack?: boolean;
 }
 
 export default function PageHeader({ title, userEmail, userRole }: PageHeaderProps) {

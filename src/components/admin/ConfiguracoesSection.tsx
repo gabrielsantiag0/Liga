@@ -21,7 +21,13 @@ interface Configuracao {
 }
 
 interface ConfiguracoesSectionProps {
-  onSalvar?: (config: Configuracao) => void;
+  taxa_participacao: number;
+  adesao_padrao: number;
+  validade_dias: number;
+  onTaxaChange: (taxa: number) => void;
+  onAdesaoChange: (adesao: number) => void;
+  onValidadeChange: (validade: number) => void;
+  onSave: () => Promise<void>;
 }
 
 const configDefault: Configuracao = {

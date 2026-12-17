@@ -21,11 +21,12 @@ export async function POST(request: Request) {
 
     const input: QuoteInput = {
       uf: body.uf,
+      base: body.base || 'default',
       data: body.data || new Date().toISOString().split('T')[0],
       marca: body.marca,
       modelo: body.modelo,
       ano_modelo: body.ano_modelo ? parseInt(body.ano_modelo) : new Date().getFullYear(),
-      tipo: body.tipo || 'nacional',
+      tipo: body.tipo || 'carro',
       valor_fipe_centavos: valorFipeCentavos,
       plano: body.plano,
       cupom_pct: body.cupom_pct || 0,
