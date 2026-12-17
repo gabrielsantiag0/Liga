@@ -13,10 +13,13 @@
 Na pasta `liga-quotation`, crie um arquivo `.env.local` (não commitar!):
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=https://kydvzwjohmtpwiazftio.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_c_jj6Jdtj-in-3G4DXFZeQ_S9Rk0...
-SUPABASE_SERVICE_ROLE_KEY=***CHAVE-REMOVIDA***
+NEXT_PUBLIC_SUPABASE_URL=<Project URL>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon public key>
+SUPABASE_SERVICE_ROLE_KEY=<service_role secret>
 ```
+
+> ⚠️ Cole aqui apenas os placeholders. As chaves reais vão no `.env.local`
+> (fora do Git) e nas Environment Variables da Vercel.
 
 ## 3️⃣ Verificar `.gitignore` (1 min)
 

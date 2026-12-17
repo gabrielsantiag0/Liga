@@ -28,10 +28,15 @@
 Arquivo: `.env.local`
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://kydvzwjohmtpwiaxftio.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_C_jj6Jdtj-in-3G4DXfZeQ_S9RkO6f5
-SUPABASE_SERVICE_ROLE_KEY=***CHAVE-REMOVIDA***
+NEXT_PUBLIC_SUPABASE_URL=<url do projeto Supabase>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon / publishable key>
+SUPABASE_SERVICE_ROLE_KEY=<service role key — NUNCA commitar>
+RESEND_API_KEY=<api key do Resend>
+RESEND_FROM_EMAIL=onboarding@resend.dev
 ```
+
+> ⚠️ Os valores reais ficam em `.env.local` (fora do Git) e nas Environment
+> Variables da Vercel. Nunca escreva chaves neste arquivo.
 
 ---
 
