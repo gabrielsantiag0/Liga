@@ -1,6 +1,19 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
-import jwt from 'jsonwebtoken';
+
+function decodeJWT(token: string) {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+
+    const decoded = JSON.parse(
+      Buffer.from(parts[1], 'base64').toString('utf-8')
+    );
+    return decoded;
+  } catch (e) {
+    return null;
+  }
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -15,7 +28,7 @@ export async function GET(request: NextRequest) {
     const token = authHeader.slice(7);
 
     // Verify JWT and extract email
-    const decoded = jwt.decode(token) as any;
+    const decoded = decodeJWT(token) as any;
     if (!decoded?.email) {
       console.log('[AUTH/PROFILE] Invalid JWT');
       return NextResponse.json({ success: false }, { status: 401 });
