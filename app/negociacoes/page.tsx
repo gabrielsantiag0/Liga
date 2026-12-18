@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase/client';
+import { fetchWithAuth } from '@/lib/api/client';
 import { useRequireAuth } from '@/hooks/useAuth';
 import PageHeader from '@/components/layout/PageHeader';
 import { Filter, ChevronLeft, Home, CheckCircle2, XCircle, Clock } from 'lucide-react';
@@ -33,6 +33,8 @@ export default function NegociacoesPage() {
   const [searchCliente, setSearchCliente] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [user, setUser] = useState<any>(null);
+  const [perfil, setPerfil] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const itemsPerPage = 10;
 
   useEffect(() => {
@@ -46,26 +48,26 @@ export default function NegociacoesPage() {
 
   const carregarNegociacoes = async () => {
     try {
-      const role = (authUser as any)?.user_metadata?.role;
-      console.log('[NEGOCIACOES PAGE] Carregando negociações. Role:', role, 'ID:', authUser?.id);
+      // O perfil vem da tabela usuarios, nao do user_metadata do Supabase Auth.
+      const perfilRes = await fetchWithAuth('/api/auth/user-profile');
+      const perfilData = await perfilRes.json();
+      setPerfil(perfilData?.perfil ?? null);
 
-      let query = supabase.from('negociacoes').select('*');
+      // A API resolve o filtro por perfil no servidor; consultar o Supabase
+      // direto do navegador faz o RLS devolver lista vazia sem erro.
+      const res = await fetchWithAuth('/api/negociacoes/list');
+      const data = await res.json();
 
-      // Aplicar filtro baseado no role
-      if (role === 'vendedor') {
-        // Vendedor: suas negociações + leads externos (vendedor_id NULL)
-        query = query.or(`vendedor_id.eq.${authUser?.id},vendedor_id.is.null`);
+      if (!res.ok || !data.success) {
+        throw new Error(
+          data?.error || `Falha ao carregar negociações (HTTP ${res.status})`
+        );
       }
-      // Gerente e Admin: RLS já permite ver todas
 
-      const { data, error } = await query.order('data_criacao', { ascending: false });
-
-      console.log('[NEGOCIACOES PAGE] ✅ Dados retornados:', data);
-      console.log('[NEGOCIACOES PAGE] ❌ Erro:', error);
-
-      setNegociacoes(data || []);
+      setNegociacoes(data.negociacoes || []);
     } catch (err) {
       console.error('[NEGOCIACOES PAGE] Erro ao carregar:', err);
+      setLoadError(err instanceof Error ? err.message : 'Erro desconhecido');
     } finally {
       setLoading(false);
     }
@@ -78,7 +80,7 @@ export default function NegociacoesPage() {
     negociacoesFiltr = negociacoesFiltr.filter(n => n.etapa === filterEtapa);
   }
 
-  if (filterVendedor && (authUser as any)?.user_metadata?.role !== 'vendedor') {
+  if (filterVendedor && perfil !== 'vendedor') {
     negociacoesFiltr = negociacoesFiltr.filter(n =>
       filterVendedor === 'leads' ? !n.vendedor_id : n.vendedor_id === filterVendedor
     );
@@ -241,7 +243,7 @@ export default function NegociacoesPage() {
           </div>
 
           {/* Filtro por Vendedor (apenas para gerente/admin) */}
-          {(((authUser as any)?.user_metadata?.role === 'gerente' || (authUser as any)?.user_metadata?.role === 'admin')) && (
+          {(perfil === 'gerente' || perfil === 'admin') && (
             <div>
               <label className="text-white font-semibold text-sm mb-2 block">👤 Filtrar por Vendedor</label>
               <select
@@ -268,7 +270,14 @@ export default function NegociacoesPage() {
         </div>
 
         {/* Lista */}
-        {negociacoesPaginadas.length === 0 ? (
+        {loadError ? (
+          <div className="text-center py-12 bg-red-900/20 rounded-xl border border-red-700/50">
+            <p className="text-red-300 text-lg font-semibold mb-2">
+              Erro ao carregar as negociações
+            </p>
+            <p className="text-red-400/80 text-sm">{loadError}</p>
+          </div>
+        ) : negociacoesPaginadas.length === 0 ? (
           <div className="text-center py-12 bg-slate-800/50 rounded-xl border border-slate-700">
             <p className="text-slate-400">Nenhuma negociação encontrada</p>
           </div>
